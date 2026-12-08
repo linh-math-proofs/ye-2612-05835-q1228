@@ -1,0 +1,198 @@
+\documentclass[reqno]{amsart}
+\usepackage[margin=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools,microtype}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\setlist{topsep=2pt,itemsep=1.5pt,parsep=0pt}
+\setlength{\emergencystretch}{1.5em}
+\hypersetup{
+  pdftitle={Exact Integer Depth-2 Linear Circuits for Partial Match Beyond the Fredman-Volper Barrier},
+  pdfauthor={Linh V. H. Le}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\newcommand{\EXACTZ}{\mathsf{EXACT}_{\mathbb{Z}}}
+\newcommand{\ORmod}{\mathsf{OR}}
+\newcommand{\PARmod}{\mathsf{PAR}}
+\newcommand{\SUPZ}{\mathsf{SUP}_{\mathbb{Z}}}
+\newcommand{\degL}{\deg_{\mathsf{L}}}
+\newcommand{\degR}{\deg_{\mathsf{R}}}
+\newcommand{\Mid}{\operatorname{Mid}}
+\newcommand{\nnz}{\operatorname{nnz}}
+
+\title[Exact Integer Circuits for Partial Match Beyond Fredman--Volper]{Exact Integer Depth-2 Linear Circuits for Partial Match\\Beyond the Fredman--Volper Barrier}
+\author{Linh V. H. Le}
+\email{vhlinhle@gmail.com}
+\date{December 2026}
+\subjclass[2020]{68Q17, 68P05, 05D40}
+
+\begin{document}
+
+\begin{abstract}
+In Section~12.7 of \emph{New Perspectives on Depth-2 Linear Circuits} (\texttt{arXiv:2612.05835}), Lixi Ye asked (Question~12.28) whether the asymptotic balanced degree exponent of the partial-match seed $P_1 = \bigl(\begin{smallmatrix}1&0&1\\0&1&1\end{smallmatrix}\bigr)$ under the $\EXACTZ$ model is smaller than $\gamma_{\mathrm{FV}}$ (that is, $\Gamma_{\delta}(P_1; \EXACTZ) < \gamma_{\mathrm{FV}}$), and whether Theorem~12.24 can be improved by replacing the outer superposition with ownership at the hardest query density. We answer both questions in the affirmative by showing that $\Gamma_{\delta}(P_1; \EXACTZ) \le 0.29371 < 0.2938 < \gamma_{\mathrm{FV}}$ using query-owned single-layer two-cover circuits rebalanced with two Fredman--Volper covering circuits.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and main result}\label{sec:intro}
+
+Let $P_1 := \bigl(\begin{smallmatrix}1&0&1\\0&1&1\end{smallmatrix}\bigr) \in \{0,1\}^{\{0,1\}\times\{0,1,*\}}$, where $*$ is a wildcard. For $n \ge 1$, the Kronecker power $P_1^{\otimes n} \in \{0,1\}^{\{0,1\}^n \times \{0,1,*\}^n}$ has entries $(P_1^{\otimes n})_{\mathbf{x}, \mathbf{y}} = \prod_{i=1}^n (P_1)_{x_i, y_i}$, equal to $1$ if and only if $x_i = y_i$ for every specified coordinate $i \in S(\mathbf{y}) := \{i \in [n] : y_i \ne *\}$, where $[n] := \{1, \dots, n\}$.
+
+Following~\cite[Definitions~3.2--3.3]{Ye26}, an $\EXACTZ$ depth-$2$ linear circuit computing $\mathcal{M} \in \mathbb{Z}^{\mathcal{X} \times \mathcal{Y}}$ consists of a finite gate set $\Mid(C)$ and integer matrices $\mathbf{L}_C \in \mathbb{Z}^{\mathcal{X} \times \Mid(C)}$, $\mathbf{R}_C \in \mathbb{Z}^{\Mid(C) \times \mathcal{Y}}$ with $\mathbf{L}_C \mathbf{R}_C = \mathcal{M}$. Its degrees are $\degL(C) := \max_{\mathbf{x} \in \mathcal{X}} \nnz\bigl((\mathbf{L}_C)_{\mathbf{x}, *}\bigr)$, $\degR(C) := \max_{\mathbf{y} \in \mathcal{Y}} \nnz\bigl((\mathbf{R}_C)_{*, \mathbf{y}}\bigr)$, and $\mathrm{D}(C) := \max\{\degL(C), \degR(C)\}$. Writing $\mathrm{D}_{\EXACTZ}(P_1^{\otimes n})$ for the minimum of $\mathrm{D}(C)$ over $\EXACTZ$ circuits computing $P_1^{\otimes n}$, submultiplicativity under Kronecker products and Fekete's lemma~\cite[Lemma~3.4]{Ye26} define
+\[
+  \delta_{\EXACTZ}(P_1) := \lim_{n \to \infty} \mathrm{D}_{\EXACTZ}(P_1^{\otimes n})^{1/n} = \inf_{n \ge 1} \mathrm{D}_{\EXACTZ}(P_1^{\otimes n})^{1/n}, \qquad
+  \Gamma_{\delta}(P_1; \EXACTZ) := \log_2 \delta_{\EXACTZ}(P_1).
+\]
+Let $\gamma_{\mathrm{FV}} = 0.2938153733\dots$ be the unique positive solution $t > 0$ of $\psi(t) := (1 + t)\log_2(1 + t) - t\log_2 t = 1$, which is the exact global $\ORmod$ and $\PARmod$ degree exponent of $P_1$~\cite{FV82}, \cite[Corollary~12.5(1)]{Ye26}. In~\cite[Section~12.7, Question~12.28]{Ye26}, Ye asked whether $\Gamma_{\delta}(P_1; \EXACTZ) < \gamma_{\mathrm{FV}}$, and whether the outer orbit superposition of~\cite[Theorem~12.24]{Ye26} (valid only in $\SUPZ$) can be replaced by query ownership at the hardest density $s_{\mathrm{FV}} = \frac{1-\gamma_{\mathrm{FV}}}{2} \approx 0.3531$.
+
+\begin{theorem}\label{thm:main}
+$\Gamma_{\delta}(P_1; \EXACTZ) \le 0.29371 < 0.2938 < \gamma_{\mathrm{FV}}$. In particular, Question~12.28 of~\cite{Ye26} has an affirmative answer.
+\end{theorem}
+
+\noindent\textbf{Proof overview.}
+In~\cite[Section~12.5]{Ye26} and~\cite[Theorem~3.8]{LY26}, the owned two-cover circuit was analyzed at $s = \frac{1}{2}$ by perturbing around full lookup $b = 1$. At the saddle $s_{\mathrm{FV}} \approx 0.3531$, however, Fredman--Volper has lookup fraction $b_{\mathrm{FV}} := \frac{1+\gamma_{\mathrm{FV}}}{2} \approx 0.6469$ and critical tilt $\tau_{\mathrm{FV}} := 1/\log_2\frac{1+\gamma_{\mathrm{FV}}}{\gamma_{\mathrm{FV}}} \approx 0.4676$, already leaving fraction $1 - b_{\mathrm{FV}} = s_{\mathrm{FV}}$ outside its lookup block $B$. Centering an owned single-layer two-cover circuit near $b_{\mathrm{FV}}$---at $b = \frac{3}{5}$ with $2a = \frac{1}{40}$ balanced specified positions outside $B$---lowers colored $\tau$-volume below $\gamma_{\mathrm{FV}}$ around $(s_{\mathrm{FV}}, \tau_{\mathrm{FV}})$ with zero superposition (Lemma~\ref{lem:twocov}). On $s \in [\frac{17}{50}, \frac{183}{500}]$, combining this circuit with two Fredman--Volper circuits ($r_1 = \frac{7}{25}$, $r_2 = \frac{61}{200}$) keeps the minimum colored $\tau$-volume below $2^{0.29366 k}$ on $[0,1]$ (Lemma~\ref{lem:cert}); rebalancing (Lemma~\ref{lem:rebal}) and general-$S$ stack block grouping (Lemma~\ref{lem:group}) close the band, while Fredman--Volper at $r_0 = \frac{5873}{20000}$ covers all other densities (Section~\ref{sec:proof}).
+
+\section{Preliminaries and base circuits on a slice}\label{sec:base}
+
+All logarithms are base~$2$. Set $h(x) := -x\log_2 x - (1-x)\log_2(1-x)$ for $x \in [0,1]$ ($0\log_2 0 := 0$), $h(u,v) := u\,h(v/u) = u\log_2 u - v\log_2 v - (u-v)\log_2(u-v)$ for $0 \le v \le u$ ($h(0,0) := 0$), $\Delta(p; u, v) := -v\log_2 p - (u-v)\log_2(1-p)$ for $p \in (0,1)$, and $\lambda_s(r) := h(s) - h(s + r, s) = -(1 - s)\log_2(1 - s) - (s + r)\log_2(s + r) + r\log_2 r$ for $s, r \in (0,1)$ with $s + r < 1$. For $0 \le K \le N$, write $\mathcal{Y}_{N, K} := \{\mathbf{y} \in \{0,1,*\}^N : |S(\mathbf{y})| = K\}$ and $P_{N, K} := P_1^{\otimes N}[\{0,1\}^N, \mathcal{Y}_{N, K}]$. A \emph{colored circuit} $(C, \chi)$ partitions $\Mid(C)$ via $\chi \colon \Mid(C) \to \mathcal{Z}$ into subcircuits $C_\zeta$ ($\zeta \in \mathcal{Z}$), with \emph{colored $\tau$-volume} $\Upsilon_{C,\chi}(\tau) := \sum_{\zeta \in \mathcal{Z}} \degL(C_\zeta)^\tau \degR(C_\zeta)^{1-\tau}$ for $\tau \in [0,1]$.
+
+\begin{lemma}[Analytic and combinatorial preliminaries]\label{lem:prelim}
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item For integers $0 \le v \le u$ with $u \ge 1$ and every $p \in (0,1)$, $\frac{1}{u+1}2^{h(u,v)} \le \binom{u}{v} \le 2^{h(u,v)}$ and $\binom{u}{v} \le 2^{\Delta(p; u, v)}$.
+\item \textup{(Lov\'asz~\cite{Lov75})} If $\mathcal{U}$ is a nonempty finite family of subsets and a random $V \in \mathcal{V}$ covers each $U \in \mathcal{U}$ with probability $\ge q > 0$, then for every integer $M > q^{-1}\ln|\mathcal{U}|$ some $V_1, \dots, V_M \in \mathcal{V}$ cover $\mathcal{U}$.
+\item $\psi$ is strictly increasing on $(0, \infty)$ with unique root $\gamma_{\mathrm{FV}}$ of $\psi(t) = 1$. For $r \in (0,1)$, $s \mapsto \lambda_s(r)$ is strictly increasing on $[0, \frac{1-r}{2}]$ and strictly decreasing on $[\frac{1-r}{2}, 1-r]$, peaking at $\lambda_{(1-r)/2}(r) = 1 + r - \psi(r)$. For $v > 0$, $u \mapsto -h(u,v)$ is strictly convex on $(v, \infty)$ and $u \mapsto h(u,v)$ is strictly increasing on $[v, \infty)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) From $1 = (p + (1-p))^u = \sum_{j=0}^u \binom{u}{j}p^j(1-p)^{u-j}$, $\binom{u}{v}p^v(1-p)^{u-v} \le 1$, giving $\binom{u}{v} \le 2^{\Delta(p; u, v)}$. For $0 < v < u$, taking $p = v/u$ gives $\binom{u}{v} \le 2^{h(u,v)}$; consecutive terms have ratio $\frac{u-j}{j+1}\frac{v}{u-v}$, which is $\ge 1$ for $j < v$ and $\le 1$ for $j \ge v$, so the $j = v$ term maximizes the $u+1$ terms and $(u+1)\binom{u}{v}(v/u)^v(1-v/u)^{u-v} \ge 1$. Cases $v \in \{0, u\}$ are immediate.
+(ii) Under $M$ independent draws, each $U \in \mathcal{U}$ is missed with probability $\le (1 - q)^M \le e^{-qM}$, and $|\mathcal{U}|e^{-qM} < 1$.
+(iii) On $(0, \infty)$, $\psi'(t) = \log_2\frac{1+t}{t} > 0$, $\lim_{t \to 0^+} \psi(t) = 0$, and $\psi(1) = 2$. On $(0, 1-r)$, $\frac{\partial}{\partial s}\lambda_s(r) = \log_2\frac{1-s}{s+r}$ has the sign of $\frac{1-r}{2} - s$, and $\lambda_{(1-r)/2}(r) = 1 + r - \psi(r)$. For $u > v > 0$, $\frac{d}{du}h(u,v) = \log_2\frac{u}{u-v} > 0$ and $\frac{d^2}{du^2}(-h(u,v)) = \frac{v}{u(u-v)\ln 2} > 0$.
+\end{proof}
+
+\begin{lemma}[Fredman--Volper slice circuit; cf.~\cite{FV82}, {\cite[Construction~12.3]{Ye26}}]\label{lem:fv}
+Let $1 \le K \le N - 1$, $s := K/N$, $r \in (0,1)$, and $\beta := \min\{N, K + \lceil rN\rceil\}$. There exists a $1$-color $\EXACTZ$ circuit $C_{\mathrm{FV}}(N, K, r)$ computing $P_{N, K}$ with $\degR \le 2 \cdot 2^{rN}$, $\degL = 1$ if $\beta = N$, and $\degL \le (N+1)^2 2^{\lambda_s(r)N} \le (N+1)^2 2^{(1+r-\psi(r))N}$ if $\beta < N$.
+\end{lemma}
+
+\begin{proof}
+If $\beta = N$, set $\mathcal{B} := \{[N]\}$. If $\beta < N$, a uniform $B \in \binom{[N]}{\beta}$ contains a fixed $K$-subset with probability $q = \binom{\beta}{K}/\binom{N}{K} \le 1$. Since $|\binom{[N]}{K}| \le 2^N$ and $N\ln 2 < N$, Lemma~\ref{lem:prelim}(ii) gives $\mathcal{B} \subseteq \binom{[N]}{\beta}$ covering $\binom{[N]}{K}$ of size $|\mathcal{B}| \le \lceil N/q\rceil \le (N+1)/q$ (as $q \le 1$). Each $\mathbf{y} \in \mathcal{Y}_{N, K}$ owns one $B(\mathbf{y}) \in \mathcal{B}$ containing $S(\mathbf{y})$. On gates $(B, \boldsymbol\sigma)$ ($B \in \mathcal{B}$, $\boldsymbol\sigma \in \{0,1\}^B$), $\mathbf{L}_{\mathbf{x}, (B,\boldsymbol\sigma)} := \mathbf{1}[\mathbf{x}|_B = \boldsymbol\sigma]$ and $\mathbf{R}_{(B,\boldsymbol\sigma), \mathbf{y}} := \mathbf{1}[B = B(\mathbf{y}),\, \boldsymbol\sigma \text{ matches } \mathbf{y}|_B]$ compute $P_{N, K}$ with $\degR = 2^{\beta - K} \le 2 \cdot 2^{rN}$ and $\degL = |\mathcal{B}|$. When $\beta < N$, $\beta/N \ge s + r$, so Lemma~\ref{lem:prelim}(i),(iii) give $q^{-1} \le (\beta+1)2^{(h(s) - h(\beta/N, s))N} \le (N+1)2^{\lambda_s(r)N} \le (N+1)2^{(1+r-\psi(r))N}$.
+\end{proof}
+
+\begin{lemma}[One-sided flip repair; cf.~{\cite[Lemma~12.10]{Ye26}}]\label{lem:repair}
+Let $(C, \chi)$ be a colored $\EXACTZ$ circuit computing $P_{k, S}$ ($k \ge 1$) with $J := |\mathcal{Z}| \ge 1$ colors. For $\bar L_\zeta := 2^{-k}\sum_{\mathbf{x} \in \{0,1\}^k} \degL(C_\zeta, \mathbf{x})$ and $R_\zeta := \degR(C_\zeta)$, there exists $(C', \chi')$ computing $P_{k, S}$ with color set $\mathcal{Z}$ such that $\degL(C'_\zeta) \le 2J\bar L_\zeta$ and $\degR(C'_\zeta) \le (k+1)R_\zeta$ for all $\zeta \in \mathcal{Z}$.
+\end{lemma}
+
+\begin{proof}
+Define $\mathbf{x} \in \{0,1\}^k$ to be \emph{good} if $\degL(C_\zeta, \mathbf{x}) \le 2J\bar L_\zeta$ for all $\zeta \in \mathcal{Z}$. For a fixed $\zeta$, the number of strings failing this bound is strictly less than $2^k/(2J)$ ($0$ if $\bar L_\zeta = 0$, and $< 2^k/(2J)$ by Markov's inequality if $\bar L_\zeta > 0$), so strictly fewer than $2^{k-1}$ strings are bad. Under $k+1$ independent uniform shifts $\boldsymbol\psi_1, \dots, \boldsymbol\psi_{k+1} \in \{0,1\}^k$, the probability that a given $\mathbf{x}$ has $\mathbf{x} \oplus \boldsymbol\psi_i$ bad for every $i$ is strictly less than $2^{-(k+1)}$. Applying the union bound over all $2^k$ strings $\mathbf{x}$, there exists a tuple $(\boldsymbol\psi_1, \dots, \boldsymbol\psi_{k+1})$ assigning to each $\mathbf{x}$ a first index $i(\mathbf{x}) \in [k+1]$ such that $\mathbf{x} \oplus \boldsymbol\psi_{i(\mathbf{x})}$ is good. Flipping specified entries of $\mathbf{y} \in \mathcal{Y}_{k, S}$ via $\mathbf{y} \oplus \boldsymbol\psi$ preserves $\mathcal{Y}_{k, S}$ and matching, so $\mathbf{L}'_{\mathbf{x}, (\mathsf{m}, i)} := \mathbf{1}[i = i(\mathbf{x})]\mathbf{L}_{\mathbf{x}\oplus\boldsymbol\psi_i, \mathsf{m}}$ and $\mathbf{R}'_{(\mathsf{m}, i), \mathbf{y}} := \mathbf{R}_{\mathsf{m}, \mathbf{y}\oplus\boldsymbol\psi_i}$ on $\Mid(C) \times [k+1]$ ($\chi'(\mathsf{m}, i) := \chi(\mathsf{m})$) give $(C', \chi')$.
+\end{proof}
+
+\begin{lemma}[Owned two-cover $\EXACTZ$ circuit; adapting~{\cite[Theorem~3.8]{LY26}}, {\cite[Theorem~12.15]{Ye26}}]\label{lem:twocov}
+Let $a, b \in (0,1) \cap \mathbb{Q}$ with $c := 1 - b$, and let $k \ge 1$ and $0 \le S \le k$ be integers such that $A := ak$, $B_{\mathrm{sz}} := bk$, and $C_{\mathrm{sz}} := ck$ lie in $\mathbb{Z}_{\ge 1}$, $4A \le C_{\mathrm{sz}}$, $2a < s := S/k$, and $c - 2a < 1 - s$. Put $\kappa(s) := h(c) - h(s, 2a) - h(1 - s, c - 2a)$. There exists a colored $\EXACTZ$ circuit $(C_{\mathrm{2cov}}, \chi)$ computing $P_{k, S}$ with at most $(k+1)^2$ colors such that for all $\tau \in [0,1]$ and all $p_1, p_2, p_3, p_4 \in (0,1)$,
+\[
+  \Upsilon_{C_{\mathrm{2cov}}, \chi}(\tau) \;\le\; 6(k+1)^{10} \cdot 2^{k\,G(s, \tau; a, b, p_1, p_2, p_3, p_4)},
+\]
+where $G(s, \tau; a, b, p_1, p_2, p_3, p_4) := \max_{(\mu, \theta) \in \{(a,a),(a,2a),(2a,2a),(2a,4a)\}} \bigl\{\tau L_{\mathrm{G}}(s, \mu, \theta) + (1-\tau)R_{\mathrm{G}}(s, \mu, \theta)\bigr\}$ and
+\begin{align*}
+  L_{\mathrm{G}}(s, \mu, \theta) &:= \kappa(s) + \Delta(p_1; c, \mu) + \Delta(p_2; 2\mu, \theta) - 4\mu, \\
+  R_{\mathrm{G}}(s, \mu, \theta) &:= b - s + 2a + \Delta(p_3; a, \mu - a) + \Delta(p_4; \mu, \theta - \mu).
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: Fixed lookup block $B \in \binom{[k]}{B_{\mathrm{sz}}}$.}
+Put $\overline B := [k] \setminus B$ ($|\overline B| = C_{\mathrm{sz}}$). Call $\mathbf{y} \in \mathcal{Y}_{k, S}$ \emph{balanced outside $B$} if $\mathbf{y}|_{\overline B}$ has $A$ zeros ($A_0$) and $A$ ones ($A_1$); then $\mathbf{y}|_B$ has $B_{\mathrm{sz}} - (S - 2A) = (b - s + 2a)k \ge 0$ wildcards. Writing $Z(\mathbf{x}) := \{r : x_r = 0\}$, inclusion--exclusion~\cite[Lemma~12.7]{Ye26} expands $\prod_{r \in A_0} \mathbf{1}[r \in Z(\mathbf{x})] \prod_{r \in A_1}(1 - \mathbf{1}[r \in Z(\mathbf{x})])$ as
+\[
+  \mathbf{1}[\mathbf{x}|_{\overline B} \text{ matches } \mathbf{y}|_{\overline B}] \;=\; \sum_{U \subseteq \overline B} \mathbf{1}[U \subseteq Z(\mathbf{x}|_{\overline B})]\,r_U(\mathbf{y}|_{\overline B}), \qquad
+  r_U(\mathbf{y}|_{\overline B}) := (-1)^{|U \cap A_1|}\mathbf{1}[A_0 \subseteq U \subseteq A_0 \cup A_1].
+\]
+For balanced $\mathbf{y}$, $r_U(\mathbf{y}|_{\overline B}) \ne 0$ implies $A \le |U| \le 2A$. For $j \in \{A, \dots, 2A\}$, $2j \le 4A \le C_{\mathrm{sz}}$, and a uniform $Q \in \binom{\overline B}{2j}$ contains a fixed $j$-subset with probability $q_j = \binom{2j}{j}/\binom{C_{\mathrm{sz}}}{j} \le 1$. Since $|\binom{\overline B}{j}| < 2^k$ and $\ln(2^k) < k$, Lemma~\ref{lem:prelim}(i),(ii) give a cover $\mathcal{Q}_j \subseteq \binom{\overline B}{2j}$ of $\binom{\overline B}{j}$ of size $|\mathcal{Q}_j| \le \lceil k/q_j\rceil \le (k+1)/q_j \le (k+1)^2\binom{C_{\mathrm{sz}}}{j}2^{-2j}$ (as $\binom{2j}{j} \ge \frac{2^{2j}}{2j+1} \ge \frac{2^{2j}}{k+1}$); each $U \in \binom{\overline B}{j}$ fixes one owner $Q(U) \in \mathcal{Q}_j$ containing $U$. Define $D_B$ on gates $(j, Q, \boldsymbol\sigma)$ ($A \le j \le 2A$, $Q \in \mathcal{Q}_j$, $\boldsymbol\sigma \in \{0,1\}^{B \cup Q}$ with $t := |Z(\boldsymbol\sigma|_Q)| \in \{j, \dots, 2j\}$) by $(\mathbf{L}_{D_B})_{\mathbf{x}, (j, Q, \boldsymbol\sigma)} := \mathbf{1}[\mathbf{x}|_{B \cup Q} = \boldsymbol\sigma]$ and
+\[
+  (\mathbf{R}_{D_B})_{(j, Q, \boldsymbol\sigma), \mathbf{y}} := \mathbf{1}[\boldsymbol\sigma|_B \text{ matches } \mathbf{y}|_B] \sum_{\substack{U \in \binom{\overline B}{j} :\, Q(U) = Q,\; \boldsymbol\sigma|_U = 0}} r_U(\mathbf{y}|_{\overline B}).
+\]
+If $U \subseteq Q$ and $\mathbf{x}|_U = 0$, then $j \le |Z(\mathbf{x}|_Q)| \le 2j$, so $(j, Q, \mathbf{x}|_{B \cup Q})$ is present and summing over $(j, Q)$ recovers $(P_1^{\otimes k})_{\mathbf{x}, \mathbf{y}}$ for balanced $\mathbf{y}$.
+
+\emph{Step 2: Query-owned pairs $(B_i, \boldsymbol\varphi_i)$.}
+For fixed $\mathbf{y} \in \mathcal{Y}_{k, S}$ and uniform $(B, \boldsymbol\varphi) \in \binom{[k]}{B_{\mathrm{sz}}} \times \{0,1\}^k$, $\mathbf{y} \oplus \boldsymbol\varphi$ is balanced outside $B$ with probability $p_{\mathrm{bal}} = \binom{S}{2A}\binom{k-S}{C_{\mathrm{sz}}-2A}\binom{k}{C_{\mathrm{sz}}}^{-1}\binom{2A}{A}2^{-2A} \ge (k+1)^{-3}2^{-\kappa(s)k}$ by Lemma~\ref{lem:prelim}(i). Since $|\mathcal{Y}_{k, S}| \le 3^k$ and $k\ln 3 < 2k$, Lemma~\ref{lem:prelim}(ii) gives $M := \lceil 2k\,p_{\mathrm{bal}}^{-1}\rceil \le 3(k+1)^4 2^{\kappa(s)k}$ pairs $(B_i, \boldsymbol\varphi_i)$ so each $\mathbf{y} \in \mathcal{Y}_{k, S}$ owns $i(\mathbf{y}) \in [M]$ balancing $\mathbf{y} \oplus \boldsymbol\varphi_{i(\mathbf{y})}$ outside $B_{i(\mathbf{y})}$. Setting $(\mathbf{L}_{\mathrm{raw}})_{\mathbf{x}, (i, j, Q, \boldsymbol\sigma)} := (\mathbf{L}_{D_{B_i}})_{\mathbf{x}\oplus\boldsymbol\varphi_i, (j, Q, \boldsymbol\sigma)}$ and $(\mathbf{R}_{\mathrm{raw}})_{(i, j, Q, \boldsymbol\sigma), \mathbf{y}} := \mathbf{1}[i = i(\mathbf{y})](\mathbf{R}_{D_{B_i}})_{(j, Q, \boldsymbol\sigma), \mathbf{y}\oplus\boldsymbol\varphi_i}$, colored by $(j, t) = \bigl(j, |Z(\boldsymbol\sigma|_Q)|\bigr)$, computes $P_{k, S}$ over $\mathbb{Z}$.
+
+\emph{Step 3: Degree bounds, flip repair, and Gibbs corners.}
+Fix color $(j, t)$ ($A \le j \le 2A$, $j \le t \le 2j$). For each $(i, Q)$, as $\mathbf{x}$ varies uniformly over $\{0,1\}^k$, $(\mathbf{x}\oplus\boldsymbol\varphi_i)|_Q$ is uniform on $\{0,1\}^Q$ and has $t$ zeros with probability $\binom{2j}{t}2^{-2j}$, giving $\bar L_{j,t} = M|\mathcal{Q}_j|\binom{2j}{t}2^{-2j} \le 3(k+1)^6 2^{\kappa(s)k}\binom{C_{\mathrm{sz}}}{j}\binom{2j}{t}2^{-4j}$. On the right, $\mathbf{y}$ uses only $i = i(\mathbf{y})$, has $2^{(b-s+2a)k}$ matching $\boldsymbol\sigma|_{B_i}$, and any nonzero entry requires some $U = A_0 \cup W$ with $W \in \binom{A_1}{j - A}$, fixing $Q = Q(U)$ and $\boldsymbol\sigma|_U = 0$ and leaving $\binom{j}{t - j}$ choices on $Q \setminus U$; thus $R_{j,t} \le 2^{(b-s+2a)k}\binom{A}{j-A}\binom{j}{t-j}$. Since $J = \sum_{j=A}^{2A}(j+1) \le (k+1)^2$, Lemma~\ref{lem:repair} and Lemma~\ref{lem:prelim}(i) ($\binom{uk}{vk} \le 2^{k\Delta(p; u, v)}$) give $\degL((C_{\mathrm{2cov}})_{(j,t)}) \le 6(k+1)^8 2^{k\,L_{\mathrm{G}}(s, \mu, \theta)}$ and $\degR((C_{\mathrm{2cov}})_{(j,t)}) \le (k+1)2^{k\,R_{\mathrm{G}}(s, \mu, \theta)}$ at $(\mu, \theta) = (j/k, t/k)$. Because $(\mu, \theta) \mapsto \tau L_{\mathrm{G}} + (1-\tau)R_{\mathrm{G}}$ is affine on $\{a \le \mu \le 2a,\, \mu \le \theta \le 2\mu\}$, it peaks at one of $(a,a), (a,2a), (2a,2a), (2a,4a)$; summing over $J \le (k+1)^2$ colors yields the bound.
+\end{proof}
+
+\section{Elementary rebalancing and general-\texorpdfstring{$S$}{S} stack block grouping}\label{sec:rebal-group}
+
+\begin{lemma}[Elementary rebalancing; cf.~{\cite[Theorem~B.2]{AL25}}, {\cite[Lemma~5.1]{Ye26}}]\label{lem:rebal}
+Let $\mathcal{N} \ne 0$ be an integer matrix, and let $(B_1, \chi_1), \dots, (B_h, \chi_h)$ be colored $\EXACTZ$ circuits computing $\mathcal{N}$. If $M > 0$ satisfies $\min_{1 \le i \le h} \Upsilon_{B_i, \chi_i}(\tau) < M$ for all $\tau \in [0,1]$, then there exists $C_0 > 0$ such that for every $d \ge 1$, some $\EXACTZ$ circuit $E_d$ computes $\mathcal{N}^{\otimes d}$ with $\mathrm{D}(E_d) \le C_0 M^d$.
+\end{lemma}
+
+\begin{proof}
+Discard any color $\zeta$ with $\degL((B_i)_\zeta) = 0$ or $\degR((B_i)_\zeta) = 0$ (which contributes $0$ to $\mathbf{L}_{B_i}\mathbf{R}_{B_i}$ and to $\Upsilon_{B_i, \chi_i}$), leaving degree pairs $(a_{i,j}, b_{i,j}) \in \mathbb{Z}_{\ge 1}^2$ ($1 \le j \le \ell_i$, $\ell_i \ge 1$ as $\mathcal{N} \ne 0$). Set $F_0(\lambda) := 1 + \lambda$ and $F_d(\lambda) := \min_{1 \le i \le h} \sum_{j=1}^{\ell_i} a_{i,j} F_{d-1}(\lambda b_{i,j}/a_{i,j})$ for $d \ge 1$, $\lambda > 0$. Inductively on $d \ge 0$, $\mathcal{N}^{\otimes d}$ admits an $\EXACTZ$ circuit $E_{d,\lambda}$ with $\degL(E_{d,\lambda}) + \lambda\degR(E_{d,\lambda}) \le F_d(\lambda)$: $d = 0$ is $[1]$, and for $d \ge 1$ the gate-disjoint sum $\sum_{j=1}^{\ell_i} ((B_i)_{\zeta_j} \otimes E_{d-1, \lambda b_{i,j}/a_{i,j}})$ at a minimizing $i$ computes $\mathcal{N}^{\otimes d}$ with the inductive bound.
+
+Put $A := \max_{i,j}\max\{a_{i,j}, b_{i,j}\} \ge 1$ and $L := \max_i \ell_i \ge 1$, so $\Upsilon_i(\tau) = \sum_{j=1}^{\ell_i} a_{i,j}^\tau b_{i,j}^{1-\tau} \le LA$ and $|\Upsilon_i'(\tau)| \le LA\ln A$ on $[0,1]$. By continuity on $[0,1]$, $\max_{\tau \in [0,1]} \min_i \Upsilon_i(\tau) \le M - 2\varepsilon$ for some $\varepsilon > 0$. Set $\delta := \frac{\varepsilon}{LA\ln A + 1}$, pick $T \ge \max\{4, \lceil 4/\delta\rceil\}$ so $m := \lfloor\delta T\rfloor \ge 4$ satisfies $m/T \le \delta$ and $\frac{m(m-1)}{2T^2} \ge \frac{(\frac{3}{4}\delta T)(\frac{1}{2}\delta T)}{2T^2} > \frac{\delta^2}{8}$ (as $\delta T \ge 4$), and choose $K > 0$ with $2LA e^{-K\delta^2/8} \le \varepsilon$. For $\lambda > 0$, put $\Phi(\lambda) := \sum_{r=0}^T \lambda^{1 - r/T} e^{-\frac{K}{2}(r/T)^2}$; then $\sum_{j=1}^{\ell_i} a_{i,j}\Phi(\lambda b_{i,j}/a_{i,j}) = \sum_{r=0}^T \Upsilon_i(r/T)e^{g(r)}$ with $g(r) := (1 - \frac{r}{T})\ln\lambda - \frac{K}{2}(\frac{r}{T})^2$. Here $\delta_g(u) := g(u) - g(u-1)$ decreases by $\frac{K}{T^2}$ per step. At a maximizer $r_* \in \{0, \dots, T\}$ of $g$: if $r \ge r_* + m$, then $r_* < T$ gives $\delta_g(r_* + 1) \le 0$, so $\delta_g(u) \le -\frac{K}{T^2}(u - r_* - 1)$ for $u \ge r_* + 1$ and $g(r) - g(r - m) \le -\frac{Km(m-1)}{2T^2} \le -\frac{K\delta^2}{8}$; symmetrically, $r \le r_* - m$ gives $g(r) - g(r + m) \le -\frac{K\delta^2}{8}$. Shifting $r \mapsto r \mp m$ bounds $\sum_{|r - r_*| \ge m} e^{g(r)} \le 2e^{-K\delta^2/8}\Phi(\lambda)$. Picking $i$ with $\Upsilon_i(r_*/T) \le M - 2\varepsilon$ gives $\Upsilon_i(r/T) \le M - \varepsilon$ for $|r - r_*| < m$ and $\le LA$ otherwise, so $\min_i \sum_j a_{i,j}\Phi(\lambda b_{i,j}/a_{i,j}) \le (M - \varepsilon + 2LAe^{-K\delta^2/8})\Phi(\lambda) \le M\Phi(\lambda)$. Since $\Phi(\lambda) \ge \lambda + e^{-K/2} \ge e^{-K/2}F_0(\lambda)$, induction gives $F_d(\lambda) \le e^{K/2}M^d\Phi(\lambda)$ and $\mathrm{D}(E_{d,1}) \le F_d(1) \le (T + 1)e^{K/2}M^d$.
+\end{proof}
+
+\begin{lemma}[General-$S$ stack block grouping; generalizing~{\cite[Lemma~3.1]{LY26}}, {\cite[Lemma~12.12]{Ye26}}]\label{lem:group}
+Let $k, d \ge 1$ and $0 \le S \le k$ be integers. Given an $\EXACTZ$ circuit $E$ computing $(P_{k, S})^{\otimes d}$, there exists an $\EXACTZ$ circuit $C$ computing $P_{kd, Sd}$ with $\degL(C) \le \binom{kd}{d}\degL(E) \le 2^{h(1/k)kd}\degL(E)$ and $\degR(C) \le \degR(E)$.
+\end{lemma}
+
+\begin{proof}
+Put $N' := kd$. Given $\mathbf{y} \in \mathcal{Y}_{N', Sd}$, scan $t = 1, \dots, N'$ maintaining a stack of indices in $[N']$ (initially empty): push $t$ onto the stack, and if the stack has length $\ge k$ with its top $k$ elements containing $S$ elements of $S(\mathbf{y})$, pop those top $k$ elements as the next block and add $t$ to $P(\mathbf{y}) \subseteq [N']$. Inductively on $t$, no $k$ consecutive stack elements ever contain $S$ elements of $S(\mathbf{y})$, as pushing $t$ creates at most the top $k$-window (popped if its count is $S$) and popping leaves an earlier prefix. If $r < d$ blocks were popped by $t = N'$, the remaining $(d - r)k$ stack elements hold $(d - r)S$ elements of $S(\mathbf{y})$, so $d - r$ disjoint $k$-windows average to $S$ while avoiding $S$; sliding a $k$-window by one step changes its count by at most $1$, forcing an intermediate $k$-window of count $S$, a contradiction. Thus $r = d$, the stack ends empty, $|P(\mathbf{y})| = d$, and the popped blocks form a permutation $\iota(\mathbf{y})$ of $[N']$ sending $\mathbf{y}$ into $(\mathcal{Y}_{k, S})^d$ that depends only on $P(\mathbf{y}) \in \binom{[N']}{d}$ (replaying pops at $P(\mathbf{y})$). With $\Pi := \{\iota(\mathbf{y}) : \mathbf{y} \in \mathcal{Y}_{N', Sd}\}$ ($|\Pi| \le \binom{kd}{d} \le 2^{h(1/k)kd}$), $(\mathbf{L}_C)_{\mathbf{x}, (\mathsf{m}, \iota)} := (\mathbf{L}_E)_{\iota(\mathbf{x}), \mathsf{m}}$ and $(\mathbf{R}_C)_{(\mathsf{m}, \iota), \mathbf{y}} := \mathbf{1}[\iota = \iota(\mathbf{y})](\mathbf{R}_E)_{\mathsf{m}, \iota(\mathbf{y})}$ on $\Mid(E) \times \Pi$ compute $P_{kd, Sd}$.
+\end{proof}
+
+\section{Rational certificate and proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+Fix the rational parameters $a := \frac{1}{80}$, $b := \frac{3}{5}$, $c := \frac{2}{5}$, $(p_1, p_2, p_3, p_4) := (\frac{2}{35}, \frac{27}{40}, \frac{29}{34}, \frac{9}{26})$, $[s_-, s_+] := [\frac{17}{50}, \frac{183}{500}]$, $r_0 := \frac{5873}{20000}$, $(r_1, r_2) := (\frac{7}{25}, \frac{61}{200})$, $[t_2, t_3] := [\frac{57}{125}, \frac{12}{25}]$, $\gamma_0 := \frac{29366}{100000}$, and $\gamma_{\mathrm{lo}} := \frac{2938}{10000}$.
+
+\begin{lemma}[Rational saddle certificate]\label{lem:cert}
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item $\psi(\gamma_{\mathrm{lo}}) < 1$, whence $\gamma_{\mathrm{FV}} > \gamma_{\mathrm{lo}} = 0.2938$.
+\item $\lambda_s(r_0) < \gamma_0$ for all $s \in (0, 1 - r_0) \setminus [s_-, s_+]$.
+\item For all $s \in [s_-, s_+]$, $\tau(1 + r_1 - \psi(r_1)) + (1 - \tau)r_1 < \gamma_0$ on $\tau \in [0, t_2]$, $\tau(1 + r_2 - \psi(r_2)) + (1 - \tau)r_2 < \gamma_0$ on $\tau \in [t_3, 1]$, and $G(s, \tau; a, b, p_1, p_2, p_3, p_4) < \gamma_0$ on $\tau \in [t_2, t_3]$.
+\item At $k := 2 \cdot 10^7$ and $\gamma_1 := \gamma_0 + \frac{1}{k}\log_2\bigl(6(k+1)^{10}\bigr)$, $\bigl(\gamma_1 + h(1/k)\bigr)\bigl(1 + \frac{2}{k}\bigr) < \frac{29371}{100000}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Every $x \in \mathbb{Q}_{>0}$ writes as $x = 2^m \frac{1+z}{1-z}$ with $m \in \mathbb{Z}$ and $|z| \le \frac{1}{2}$; since $\frac{2}{1-t^2} - 2\sum_{j=0}^3 t^{2j} = \frac{2t^8}{1-t^2} \in [0, \frac{8}{3}t^8]$ on $[0, \frac{1}{2}]$, integrating and oddness enclose $\ln\frac{1+z}{1-z}$ within $2\sum_{j=0}^3 \frac{z^{2j+1}}{2j+1} \pm \frac{8}{27}|z|^9$, and combining with $\ln 2 = \ln\frac{4}{3} + \ln\frac{3}{2}$ ($z = \frac{1}{7}, \frac{1}{5}$) reduces rational linear inequalities in $\log_2$ to exact rational arithmetic (verified in Lean~4 and $256$-bit ball arithmetic~\cite{LeanRepo}).
+(i) $\psi(0.2938) = 0.99996712\dots < 1 = \psi(\gamma_{\mathrm{FV}})$ gives $\gamma_{\mathrm{FV}} > 0.2938$ by Lemma~\ref{lem:prelim}(iii).
+(ii) Since $s_- = 0.34 < \frac{1 - r_0}{2} = 0.353175 < s_+ = 0.366 < 1 - r_0$, unimodality of $s \mapsto \lambda_s(r_0)$ bounds $\lambda_s(r_0)$ outside $[s_-, s_+]$ by $\max\{\lambda_{s_-}(r_0), \lambda_{s_+}(r_0)\} = \max\{0.29361654\dots, 0.29363684\dots\} < \gamma_0$.
+(iii) Affinity in $\tau$ reduces $[0, t_2]$ for $r_1$ to $\{0, t_2\}$ ($0.28, 0.29364149\dots < \gamma_0$) and $[t_3, 1]$ for $r_2$ to $\{t_3, 1\}$ ($0.29363060\dots, 0.28131375\dots < \gamma_0$). Since $2a = 0.025 < s_-$ and $c - 2a = 0.375 < 1 - s_+$, Lemma~\ref{lem:prelim}(iii) makes $s \mapsto \kappa(s)$ strictly convex on $[s_-, s_+]$; for each $(\mu, \theta)$ vertex, $(s, \tau) \mapsto \tau L_{\mathrm{G}} + (1 - \tau)R_{\mathrm{G}}$ is convex in $s$ and affine in $\tau$, so its maximum on $[s_-, s_+] \times [t_2, t_3]$ occurs on $\{s_-, s_+\} \times \{t_2, t_3\}$, where the four corner maxima over $(\mu, \theta)$ are $0.29354340\dots$, $0.29242694\dots$, $0.29296963\dots$, and $0.29319140\dots < \gamma_0$.
+(iv) At $k = 2 \cdot 10^7$, $\gamma_1 = 0.29367225\dots$ and $(\gamma_1 + h(1/k))(1 + 2/k) = 0.29367357\dots < 0.29371$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix $k := 2 \cdot 10^7$ ($2000 \mid k$, so $A = 250{,}000$, $B_{\mathrm{sz}} = 1.2\cdot 10^7$, $C_{\mathrm{sz}} = 8\cdot 10^6$, $S_- := s_- k = 6.8\cdot 10^6$, $S_+ := s_+ k = 7.32\cdot 10^6 \in \mathbb{Z}$). For each $S \in [S_-, S_+]$ ($s := S/k \in [s_-, s_+]$, $s + r_1 < s + r_2 \le 0.671 < 1$), Lemmas~\ref{lem:fv}, \ref{lem:twocov}, and~\ref{lem:cert}(iii) bound the minimum colored $\tau$-volume of $C_{\mathrm{FV}}(k, S, r_1)$, $C_{\mathrm{FV}}(k, S, r_2)$, and $C_{\mathrm{2cov}}$ strictly below $6(k+1)^{10} 2^{\gamma_0 k} = 2^{\gamma_1 k}$ on $[0,1]$. Applying Lemma~\ref{lem:rebal}, setting $C_{\max} := \max_{S_- \le S \le S_+} C_{k, S}$, and applying Lemma~\ref{lem:group} gives $\widetilde C_{d, S}$ computing $P_{kd, Sd}$ with $\mathrm{D}(\widetilde C_{d, S}) \le C_{\max} 2^{(\gamma_1 + h(1/k))kd}$ for all $d \ge 1$ and $S \in [S_-, S_+]$.
+
+Let $N \ge 1$ and $0 \le K \le N$. At $K = 0$ ($P_{N,0} = \mathbf{1}_{2^N \times 1}$) and $K = N$ ($P_{N,N} = I_{2^N}$), $\mathrm{D}(C_{N, K}) = 1$. For $1 \le K \le N - 1$ with $s := K/N \notin [s_-, s_+]$, $C_{N, K} := C_{\mathrm{FV}}(N, K, r_0)$ has $\mathrm{D}(C_{N, K}) \le (N+1)^2 2^{\gamma_0 N}$ by Lemmas~\ref{lem:fv} and~\ref{lem:cert}(ii) (using $r_0 < \gamma_0$, and $\degL = 1$ when $s \ge 1 - r_0$ gives $\beta = N$). For $K/N \in [s_-, s_+]$, put $S := \lfloor kK/N + \frac{1}{2}\rfloor \in [S_-, S_+]$ ($|kK - NS| \le \frac{N}{2}$) and $d := \max\bigl\{\lceil K/S\rceil, \lceil(N - K)/(k - S)\rceil\bigr\} \ge 1$, so $u := Sd - K \ge 0$ and $v := (k - S)d - (N - K) \ge 0$ satisfy $N + u + v = kd$ and $K + u = Sd$. Embedding $\mathbf{x} \mapsto (\mathbf{x}, 0^{u+v})$ and $\mathbf{y} \mapsto (\mathbf{y}, 0^u, *^v)$ preserves matching (as $(P_1)_{0,0} = (P_1)_{0,*} = 1$), restricting $\widetilde C_{d, S}$ to $C_{N, K}$ on $P_{N, K}$. Since $\min\{S, k - S\} \ge 0.34 k \ge \frac{k}{4}$, $\frac{kK}{S} \le (1 + \frac{2}{k})N$ and $\frac{k(N-K)}{k-S} \le (1 + \frac{2}{k})N$, so $kd \le (1 + \frac{2}{k})N + k$. Concatenating $C_{N, 0}, \dots, C_{N, N}$ gives $\mathrm{D}_{\EXACTZ}(P_1^{\otimes N}) \le (N + 1)\max\bigl\{(N + 1)^2 2^{\gamma_0 N},\, C_{\max} 2^{(\gamma_1 + h(1/k))((1 + 2/k)N + k)}\bigr\}$; taking $N \to \infty$ with Lemma~\ref{lem:cert}(i),(iv) yields $\Gamma_{\delta}(P_1; \EXACTZ) \le (\gamma_1 + h(1/k))(1 + \frac{2}{k}) < 0.29371 < 0.2938 < \gamma_{\mathrm{FV}}$.
+\end{proof}
+
+\section*{Verification and Acknowledgments}
+AI tools alongside formal and computational checks were used in working out and verifying the results in this note.
+
+\begin{thebibliography}{9}
+
+\bibitem{AL25}
+J.~Alman and B.~Li, \emph{Kronecker powers, orthogonal vectors, and the asymptotic spectrum}, Proc.\ 66th IEEE Symp.\ Foundations of Computer Science (FOCS), 2025, pp.~1411--1441.
+
+\bibitem{FV82}
+M.~L.~Fredman and D.~J.~Volper, \emph{Query time versus redundancy trade-offs for range queries}, J.\ Comput.\ Syst.\ Sci.\ \textbf{25} (1982), no.~2, 196--209.
+
+\bibitem{Lov75}
+L.~Lov\'asz, \emph{On the ratio of optimal integral and fractional covers}, Discrete Math.\ \textbf{13} (1975), no.~4, 383--390.
+
+\bibitem{LY26}
+B.~Li and L.~Ye, \emph{Subset sum via partial match}, preprint (2026), \href{https://arxiv.org/abs/2610.10446}{arXiv:2610.10446}.
+
+\bibitem{Ye26}
+L.~Ye, \emph{New perspectives on depth-2 linear circuits}, preprint (2026), \href{https://arxiv.org/abs/2612.05835}{arXiv:2612.05835}.
+
+\bibitem{LeanRepo}
+Companion Lean~4 formalization and rational-certificate script, \url{https://github.com/linh-math-proofs/ye-2612-05835-q1228}.
+
+\end{thebibliography}
+
+\end{document}

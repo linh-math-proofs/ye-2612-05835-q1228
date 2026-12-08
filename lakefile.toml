@@ -1,0 +1,41 @@
+name = "attempt_ws"
+version = "0.1.0"
+defaultTargets = ["Defs", "HelperCert", "HelperCircuits", "HelperGrouping", "HelperPrelim", "HelperTwoCover", "Solution"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "Defs"
+roots = ["Defs"]
+
+[[lean_lib]]
+name = "HelperCert"
+roots = ["HelperCert"]
+
+[[lean_lib]]
+name = "HelperCircuits"
+roots = ["HelperCircuits"]
+
+[[lean_lib]]
+name = "HelperGrouping"
+roots = ["HelperGrouping"]
+
+[[lean_lib]]
+name = "HelperPrelim"
+roots = ["HelperPrelim"]
+
+[[lean_lib]]
+name = "HelperTwoCover"
+roots = ["HelperTwoCover"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
