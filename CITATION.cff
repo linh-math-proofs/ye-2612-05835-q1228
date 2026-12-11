@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this work or its formalization, please cite it as below."
+title: "Exact Integer Depth-2 Linear Circuits for Partial Match Beyond the Fredman–Volper Barrier"
+type: software
+authors:
+  - given-names: "Linh V. H."
+    family-names: "Le"
+    orcid: "https://orcid.org/0009-0009-4743-5806"
+abstract: "In Section 12.7 of New Perspectives on Depth-2 Linear Circuits (arXiv:2612.05835), Lixi Ye asked (Question 12.28) whether the asymptotic balanced degree exponent of the partial-match seed P_1 = (smallmatrix1&0&1 0&1&1smallmatrix) under the model is smaller than γ_FV (that is, _δ(P_1; ) < γ_FV), and whether Theorem 12.24 can be improved by replacing the out"
+license: "Apache-2.0"
+repository-code: "https://github.com/linh-math-proofs/ye-2612-05835-q1228"
+date-released: "2026-12-11"
+keywords:
+  - "mathematics"
+  - "Lean 4"
+  - "Mathlib"
+  - "formal verification"
+references:
+  - type: article
+    title: "New Perspectives on Depth-2 Linear Circuits"
+    identifiers:
+      - type: other
+        value: "arXiv:2612.05835"
+        description: "arXiv identifier of the source problem"
+    url: "https://arxiv.org/abs/2612.05835"
