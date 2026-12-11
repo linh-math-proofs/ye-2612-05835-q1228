@@ -6,7 +6,7 @@
 
 In Section 12.7 of New Perspectives on Depth-2 Linear Circuits (arXiv:2612.05835), Lixi Ye asked (Question 12.28) whether the asymptotic balanced degree exponent of the partial-match seed $P_1 = \bigl(\begin{smallmatrix}1&0&1 0&1&1\end{smallmatrix}\bigr)$ under the $\EXACTZ$ model is smaller than $\gamma_{FV}$ (that is, $\Gamma_{\delta}(P_1; \EXACTZ) < \gamma_{FV}$), and whether Theorem 12.24 can be improved by replacing the out
 
-- **Axioms.** Every verified theorem depends only on Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). There is no `sorry`, no `native_decide`, and no custom axiom.
+- **Axioms.** Every verified theorem depends only on Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). There is no `sorry`, no `native_decide`, and no custom axiom in any proof module (`Defs.lean`, `Solution.lean`, and helper modules); `Challenge.lean` holds `sorry` stubs by design as the challenge specification.
 - **Versions.** Lean `v4.35.0` (`leanprover/lean4:v4.35.0`) and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`.
 - **Size.** 8 Lean modules (7,173 lines total), including the 190-line standalone specification [`Challenge.lean`](Challenge.lean).
 
@@ -27,18 +27,26 @@ See [`REVIEW_GUIDE.md`](REVIEW_GUIDE.md) for the verbatim specification, module 
 
 | check | result |
 |---|---|
-| Lean kernel & Comparator | Verified with `lake build`, `leanchecker`, and `lake comparator --paranoid` (`0` `sorry`, axioms: `propext`, `Classical.choice`, `Quot.sound`). |
-| Static anti-cheating scan | `files=8 violations=0` (comment-stripped scan for `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `extern`, `unsafe`, `opaque`, `partial def`, metaprogramming). |
+| Lean kernel & Comparator | PASS — verified with `lake build`, `leanchecker`, and `lake comparator --paranoid` (`0` `sorry` in proof modules; axioms: `propext`, `Classical.choice`, `Quot.sound`). |
+| Static anti-cheating scan | PASS (`files=8 violations=0`) — comment-stripped scan for `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `extern`, `unsafe`, `opaque`, `partial def`, and metaprogramming (`Challenge.lean` target stubs exempt from `sorry` only). |
 | Frozen specification digests | `Challenge.lean` `f041d6b3d534f509…`, `Defs.lean` `332a424a8297ade5…` (full SHA-256 in [`REVIEW_GUIDE.md`](REVIEW_GUIDE.md)). |
-| Independent computational cross-check | [`scripts/verify_alt.py`](scripts/verify_alt.py) |
+| Companion computational sanity check | PASS — [`scripts/verify_alt.py`](scripts/verify_alt.py) (finite/numerical checks accompanying the paper proof, not a formal proof; requires `pip install python-flint`). |
 
 ## How to verify
+
+**Prerequisites:**
+- **Lean / elan:** Install [elan](https://github.com/leanprover/elan) (automatically selects `leanprover/lean4:v4.35.0` from `lean-toolchain`). Allow ~7 GB of disk space for the prebuilt Mathlib `.olean` cache.
+- **Comparator (optional full replay):** On Linux, `lake comparator --paranoid` uses `bubblewrap` (`bwrap`, e.g. `sudo apt install bubblewrap`).
+- **Python 3.10+:** Install required packages: `pip install python-flint`.
 
 ```bash
 git clone https://github.com/linh-math-proofs/ye-2612-05835-q1228
 cd ye-2612-05835-q1228
 lake exe cache get   # fetch prebuilt Mathlib .olean files
 lake build
+lake env lean --stdin <<< $'import Solution\n#print axioms Ye2612.main_target'
+lake comparator --paranoid   # independent kernel & spec-equivalence check (Linux + bwrap)
+python3 -m pip install python-flint
 python3 scripts/verify_alt.py
 ```
 
@@ -49,7 +57,7 @@ python3 scripts/verify_alt.py
 | [`proof-overview.pdf`](proof-overview.pdf) | Short standalone Overview of the result, obstruction, and proof mechanism |
 | [`NOTE.pdf`](NOTE.pdf) / [`NOTE.tex`](NOTE.tex) | Complete self-contained Research Note (PDF and LaTeX source) |
 | [`Challenge.lean`](Challenge.lean) | **Trusted specification** (standalone problem definitions, sanity anchors, and target theorem) |
-| [`Defs.lean`](Defs.lean) | Shared definitions imported by proof modules (AST-identical to `Challenge.lean`) |
+| [`Defs.lean`](Defs.lean) | Shared definitions imported by proof modules (matching the definitions in `Challenge.lean`) |
 | [`Solution.lean`](Solution.lean) | Top-level Lean 4 proof assembly |
 | [`HelperCert.lean`](HelperCert.lean), [`HelperCircuits.lean`](HelperCircuits.lean), [`HelperGrouping.lean`](HelperGrouping.lean), [`HelperPrelim.lean`](HelperPrelim.lean), [`HelperTwoCover.lean`](HelperTwoCover.lean) | Supporting Lean 4 proof modules |
 | [`comparator.json`](comparator.json) | Comparator target declarations and permitted axiom list |

@@ -1,6 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this work or its formalization, please cite it as below."
 title: "Exact Integer Depth-2 Linear Circuits for Partial Match Beyond the Fredman–Volper Barrier"
+version: "1.0.0"
 type: software
 authors:
   - given-names: "Linh V. H."
@@ -18,6 +19,10 @@ keywords:
 references:
   - type: article
     title: "New Perspectives on Depth-2 Linear Circuits"
+    authors:
+      - given-names: "Lixi"
+        family-names: "Ye"
+    year: 2026
     identifiers:
       - type: other
         value: "arXiv:2612.05835"
