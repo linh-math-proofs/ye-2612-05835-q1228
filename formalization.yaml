@@ -42,8 +42,8 @@ status:
   sorry_in_definitions: 0
   axioms:
     - "propext"
-    - "Quot.sound"
     - "Classical.choice"
+    - "Quot.sound"
 
 automation:
   methods:
