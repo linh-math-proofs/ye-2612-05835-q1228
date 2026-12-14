@@ -1,6 +1,6 @@
-name = "attempt_ws"
+name = "proof_ws"
 version = "0.1.0"
-defaultTargets = ["Defs", "HelperCert", "HelperCircuits", "HelperGrouping", "HelperPrelim", "HelperTwoCover", "Solution"]
+defaultTargets = ["Defs", "BaseCircuits", "Preliminaries", "RationalCert", "Rebalancing", "Solution"]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -17,24 +17,20 @@ name = "Defs"
 roots = ["Defs"]
 
 [[lean_lib]]
-name = "HelperCert"
-roots = ["HelperCert"]
+name = "BaseCircuits"
+roots = ["BaseCircuits"]
 
 [[lean_lib]]
-name = "HelperCircuits"
-roots = ["HelperCircuits"]
+name = "Preliminaries"
+roots = ["Preliminaries"]
 
 [[lean_lib]]
-name = "HelperGrouping"
-roots = ["HelperGrouping"]
+name = "RationalCert"
+roots = ["RationalCert"]
 
 [[lean_lib]]
-name = "HelperPrelim"
-roots = ["HelperPrelim"]
-
-[[lean_lib]]
-name = "HelperTwoCover"
-roots = ["HelperTwoCover"]
+name = "Rebalancing"
+roots = ["Rebalancing"]
 
 [[lean_lib]]
 name = "Solution"

@@ -1,14 +1,15 @@
-# Exact Integer Depth-2 Linear Circuits for Partial Match Beyond the Fredman–Volper Barrier
+# Exact {-1, 0, +1} Linear Circuits for Partial Match Below the Fredman–Volper Exponent
 
 **Author:** Linh V. H. Le (ORCID: [0009-0009-4743-5806](https://orcid.org/0009-0009-4743-5806))  
+**Zenodo Archive (Concept DOI):** [https://doi.org/10.5281/zenodo.24963015](https://doi.org/10.5281/zenodo.24963015)  
 **Source Problem:** [arXiv:2612.05835](https://arxiv.org/abs/2612.05835)  
-**Read:** [Overview](proof-overview.pdf) · [Research Note](NOTE.pdf) · [Review Guide](REVIEW_GUIDE.md)
+**Read:** [Overview](OVERVIEW.pdf) · [Research Note](RESEARCH_NOTE.pdf) · [Review Guide](REVIEW_GUIDE.md)
 
-In Section 12.7 of New Perspectives on Depth-2 Linear Circuits (arXiv:2612.05835), Lixi Ye asked (Question 12.28) whether the asymptotic balanced degree exponent of the partial-match seed $P_1 = \bigl(\begin{smallmatrix}1&0&1 0&1&1\end{smallmatrix}\bigr)$ under the $\EXACTZ$ model is smaller than $\gamma_{FV}$ (that is, $\Gamma_{\delta}(P_1; \EXACTZ) < \gamma_{FV}$), and whether Theorem 12.24 can be improved by replacing the out
+We construct depth-2 linear circuits with entries in {-1, 0, +1} (and {0, 1} on the left) computing the N-th Kronecker power P_1^{⊗N} of the partial-match matrix P_1 = ((1, 0, 1), (0, 1, 1)) with maximum input and output degree O(N^3 2^{(47/160)N}) along N = 2,000,000 d. Hence Γ_δ(P_1; EXACT_Z) <= Γ_δ(P_1; PM1) <= 47/160 = 0.29375 < 1469/5000 = 0.2938 < γ_FV, where γ_FV = 0.293815373... is the Fredman–Volper covering exponent. This answers both parts of Question 12.28 of Lixi Ye (arXiv:2612.05835v1) affirmatively: exact integer circuits beat γ_FV across all query densities via query ownership and a mirror-triangle tensor gadget, without outer orbit superposition.
 
 - **Axioms.** Every verified theorem depends only on Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). There is no `sorry`, no `native_decide`, and no custom axiom in any proof module (`Defs.lean`, `Solution.lean`, and helper modules); `Challenge.lean` holds `sorry` stubs by design as the challenge specification.
 - **Versions.** Lean `v4.35.0` (`leanprover/lean4:v4.35.0`) and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`.
-- **Size.** 8 Lean modules (7,173 lines total), including the 190-line standalone specification [`Challenge.lean`](Challenge.lean).
+- **Size.** 7 Lean modules (6,054 lines total), including the 190-line standalone specification [`Challenge.lean`](Challenge.lean).
 
 ## What is proved
 
@@ -19,7 +20,34 @@ The formal statement is fixed in [`Challenge.lean`](Challenge.lean) (190 lines, 
 | `Ye2612.answer` | exported answer / definition | [`Challenge.lean`](Challenge.lean) / [`Solution.lean`](Solution.lean) |
 | `Ye2612.main_target` | main verified theorem | [`Challenge.lean`](Challenge.lean) / [`Solution.lean`](Solution.lean) |
 
-**Scope:** Complete, sorry-free Lean 4 formalization verified with Comparator using standard axioms (propext, Classical.choice, Quot.sound).
+**Dictionary to the paper:**
+
+| Lean | Paper |
+|---|---|
+| `Ye2612.P₁` | Partial-match seed matrix P_1 = ((1, 0, 1), (0, 1, 1)) over Z |
+| `Ye2612.partialMatchKron` | Kronecker power P_1^{⊗n} in {0, 1}^{{0,1}^n x {0,1,*}^n} |
+| `Ye2612.ExactZCircuit` | Depth-2 EXACT_Z linear circuit C = (L, R) over Z satisfying L R = P_1^{⊗n} |
+| `Ye2612.ExactZCircuit.maxDeg` | Maximum circuit degree D(C) = max{deg_L(C), deg_R(C)} |
+| `Ye2612.minExactZDeg` | D_{EXACT_Z}(P_1^{⊗n}), minimum maximum degree over all EXACT_Z circuits |
+| `Ye2612.deltaExactZ` | Asymptotic degree constant δ_{EXACT_Z}(P_1) = inf_{n >= 1} D_{EXACT_Z}(P_1^{⊗n})^{1/n} |
+| `Ye2612.gammaDeltaExactZ` | Asymptotic degree exponent Γ_δ(P_1; EXACT_Z) = log_2 δ_{EXACT_Z}(P_1) |
+| `Ye2612.fvPsi` | Fredman–Volper auxiliary function ψ(t) = (1 + t) log_2(1 + t) - t log_2 t |
+| `Ye2612.gammaFV` | Fredman–Volper covering exponent γ_FV = 0.293815373... (unique positive root of ψ(t) = 1) |
+| `Ye2612.Question1228` | Ye arXiv:2612.05835v1 Question 12.28: Γ_δ(P_1; EXACT_Z) < γ_FV |
+| `Ye2612.PM1Circuit` | Depth-2 PM1 linear circuit with all entries of L and R in {-1, 0, +1} |
+| `Ye2612.ColoredPM1Circuit.tauVolume` | Colored τ-volume Υ_{C, χ}(τ) = sum_{ζ in Z_use} deg_L(C_ζ)^τ deg_R(C_ζ)^{1 - τ} |
+| `Ye2612.exists_fv_colored_circuit` | Lemma 2: Fredman–Volper 1-color PAR circuit C_FV(N, K, r) and τ-volume bound |
+| `Ye2612.exists_mirror_triangle_circuit` | Proposition 3: Mirror-triangle (A + 1)-color PM1 circuit C_tri with exponent H(s, τ) |
+| `Ye2612.uniform_mixed_slice_rebalancing` | Lemma 4: Uniform mixed-slice rebalancing via finite-sum Gaussian potential Φ(λ) |
+| `Ye2612.exists_block_balanced_circuit` | Lemma 5: Random-permutation block balancing lifting (P_{k,S})^{⊗(d-w)} ⊗ (P_{k,S+1})^{⊗w} to P_{kd, K} |
+| `Ye2612.cert_triExp_lt_gamma0` | Lemma 6(5): Rational certificate H(s, τ) < γ_0 on [s_-, s_+] x [t_2, t_3] |
+| `Ye2612.exists_pm1_circuits_below_r0` | Theorem 1 core bound: PM1 circuits for P_1^{⊗(kd)} of degree <= (N+1) max{(N+1)^2, C_0 N} 2^{(47/160)N} |
+| `Ye2612.theorem1_exponent_le` | Theorem 1: Γ_δ(P_1; EXACT_Z) <= 47/160 |
+| `Ye2612.main_target` | Affirmative resolution of Question 12.28 (answer = true, Γ_δ(P_1; EXACT_Z) < γ_FV) |
+
+**Scope:** Proves Ye2612.main_target with answer := true, establishing Ye2612.Question1228 (gammaDeltaExactZ < gammaFV) via Ye2612.theorem1_exponent_le (gammaDeltaExactZ <= 47/160) and Ye2612.exists_pm1_circuits_below_r0 (explicit PM1 circuits for P_1^{⊗(2,000,000 d)} of degree O(N^3 2^{(47/160)N})). Independently verified using only standard Lean axioms (propext, Quot.sound, Classical.choice).
+
+**Mechanization boundary:** The entire proof of Theorem 1—including entropy and probabilistic-covering preliminaries, the Fredman–Volper and mirror-triangle colored PM1 circuits, uniform mixed-slice rebalancing, random-permutation block balancing, all ten exact rational-certificate inequalities, and the asymptotic exponent bound Γ_δ(P_1; EXACT_Z) <= 47/160 < γ_FV—is fully mechanized in Lean using only standard axioms. Only the refinement that left-factor entries lie in {0, 1} rather than {-1, 0, +1} is stated in prose without a separate Lean predicate.
 
 See [`REVIEW_GUIDE.md`](REVIEW_GUIDE.md) for the verbatim specification, module map, and full trust-base audit.
 
@@ -27,9 +55,10 @@ See [`REVIEW_GUIDE.md`](REVIEW_GUIDE.md) for the verbatim specification, module 
 
 | check | result |
 |---|---|
-| Lean kernel & Comparator | PASS — verified with `lake build`, `leanchecker`, and `lake comparator --paranoid` (`0` `sorry` in proof modules; axioms: `propext`, `Classical.choice`, `Quot.sound`). |
-| Static anti-cheating scan | PASS (`files=8 violations=0`) — comment-stripped scan for `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `extern`, `unsafe`, `opaque`, `partial def`, and metaprogramming (`Challenge.lean` target stubs exempt from `sorry` only). |
+| Lean kernel & Comparator | PASS — verified with `lake build`, `leanchecker`, and `lake comparator --paranoid` (`0` `sorry` in proof modules; axioms: `propext`, `Quot.sound`, `Classical.choice`). |
+| Static anti-cheating scan | PASS (`files=7 violations=0`) — comment-stripped scan for `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `extern`, `unsafe`, `opaque`, `partial def`, and metaprogramming (`Challenge.lean` target stubs exempt from `sorry` only). |
 | Frozen specification digests | `Challenge.lean` `f041d6b3d534f509…`, `Defs.lean` `332a424a8297ade5…` (full SHA-256 in [`REVIEW_GUIDE.md`](REVIEW_GUIDE.md)). |
+| GitHub Actions preflight | [`.github/workflows/palomar-preflight.yml`](.github/workflows/palomar-preflight.yml) runs Palomar Mechanical Preflight on `main`. |
 | Companion computational sanity check | PASS — [`scripts/verify_alt.py`](scripts/verify_alt.py) (finite/numerical checks accompanying the paper proof, not a formal proof; requires `pip install python-flint`). |
 
 ## How to verify
@@ -54,12 +83,12 @@ python3 scripts/verify_alt.py
 
 | path | what |
 |---|---|
-| [`proof-overview.pdf`](proof-overview.pdf) | Short standalone Overview of the result, obstruction, and proof mechanism |
-| [`NOTE.pdf`](NOTE.pdf) / [`NOTE.tex`](NOTE.tex) | Complete self-contained Research Note (PDF and LaTeX source) |
+| [`OVERVIEW.pdf`](OVERVIEW.pdf) | Short standalone Overview of the result, obstruction, and proof mechanism |
+| [`RESEARCH_NOTE.pdf`](RESEARCH_NOTE.pdf) / [`RESEARCH_NOTE.tex`](RESEARCH_NOTE.tex) | Complete self-contained Research Note (PDF and LaTeX source) |
 | [`Challenge.lean`](Challenge.lean) | **Trusted specification** (standalone problem definitions, sanity anchors, and target theorem) |
 | [`Defs.lean`](Defs.lean) | Shared definitions imported by proof modules (matching the definitions in `Challenge.lean`) |
 | [`Solution.lean`](Solution.lean) | Top-level Lean 4 proof assembly |
-| [`HelperCert.lean`](HelperCert.lean), [`HelperCircuits.lean`](HelperCircuits.lean), [`HelperGrouping.lean`](HelperGrouping.lean), [`HelperPrelim.lean`](HelperPrelim.lean), [`HelperTwoCover.lean`](HelperTwoCover.lean) | Supporting Lean 4 proof modules |
+| [`BaseCircuits.lean`](BaseCircuits.lean), [`Preliminaries.lean`](Preliminaries.lean), [`RationalCert.lean`](RationalCert.lean), [`Rebalancing.lean`](Rebalancing.lean) | Supporting Lean 4 proof modules |
 | [`comparator.json`](comparator.json) | Comparator target declarations and permitted axiom list |
 | [`formalization.yaml`](formalization.yaml) | Machine-readable formalization metadata (Palomar / Mathlib initiative schema v0.4) |
 | `lean-toolchain`, `lakefile.toml`, `lake-manifest.json` | Pinned Lean toolchain and Mathlib dependency versions |
@@ -91,8 +120,9 @@ Citation metadata is also provided in [`CITATION.cff`](CITATION.cff):
 ```bibtex
 @misc{le_2026_ye_2612_05835_q1228,
   author       = {Linh V. H. Le},
-  title        = {Exact Integer Depth-2 Linear Circuits for Partial Match Beyond the Fredman–Volper Barrier},
+  title        = {Exact -1, 0, +1 Linear Circuits for Partial Match Below the Fredman–Volper Exponent},
   year         = {2026},
-  url          = {https://github.com/linh-math-proofs/ye-2612-05835-q1228}
+  doi          = {10.5281/zenodo.24963015},
+  url          = {https://doi.org/10.5281/zenodo.24963015}
 }
 ```

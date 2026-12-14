@@ -1,21 +1,32 @@
 cff-version: 1.2.0
 message: "If you use this work or its formalization, please cite it as below."
-title: "Exact Integer Depth-2 Linear Circuits for Partial Match Beyond the Fredman–Volper Barrier"
+title: "Exact -1, 0, +1 Linear Circuits for Partial Match Below the Fredman–Volper Exponent"
 version: "1.0.0"
 type: software
 authors:
   - given-names: "Linh V. H."
     family-names: "Le"
     orcid: "https://orcid.org/0009-0009-4743-5806"
-abstract: "In Section 12.7 of New Perspectives on Depth-2 Linear Circuits (arXiv:2612.05835), Lixi Ye asked (Question 12.28) whether the asymptotic balanced degree exponent of the partial-match seed P_1 = (smallmatrix1&0&1 0&1&1smallmatrix) under the model is smaller than γ_FV (that is, _δ(P_1; ) < γ_FV), and whether Theorem 12.24 can be improved by replacing the out"
+abstract: "We construct depth-2 linear circuits with entries in -1, 0, +1 (and 0, 1 on the left) computing the N-th Kronecker power P_1^(⊗N) of the partial-match matrix P_1 = ((1, 0, 1), (0, 1, 1)) with maximum input and output degree O(N^3 2^((47/160)N)) along N = 2,000,000 d. Hence Γ_δ(P_1; EXACT_Z) <= Γ_δ(P_1; PM1) <= 47/160 = 0.29375 < 1469/5000 = 0.2938 < γ_FV, where γ_FV = 0.293815373... is the Fredman–Volper covering exponent. This answers both parts of Question 12.28 of Lixi Ye (arXiv:2612.05835v1) affirmatively: exact integer circuits beat γ_FV across all query densities via query ownership and a mirror-triangle tensor gadget, without outer orbit superposition."
 license: "Apache-2.0"
 repository-code: "https://github.com/linh-math-proofs/ye-2612-05835-q1228"
-date-released: "2026-12-11"
+date-released: "2026-12-14"
+doi: "10.5281/zenodo.24963015"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24963015"
+    description: "Zenodo Concept DOI (always resolves to the latest version)"
 keywords:
   - "mathematics"
   - "Lean 4"
   - "Mathlib"
   - "formal verification"
+  - "depth-2 linear circuits"
+  - "partial match"
+  - "Fredman-Volper exponent"
+  - "Kronecker power"
+  - "matrix factorization"
+  - "signed linear circuits"
 references:
   - type: article
     title: "New Perspectives on Depth-2 Linear Circuits"

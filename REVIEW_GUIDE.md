@@ -1,7 +1,8 @@
-# Review guide: Exact Integer Depth-2 Linear Circuits for Partial Match Beyond the Fredman–Volper Barrier
+# Review guide: Exact {-1, 0, +1} Linear Circuits for Partial Match Below the Fredman–Volper Exponent
 
-This guide is for human readers auditing the formalization on GitHub without installing Lean. The accompanying mathematical exposition is in [`NOTE.pdf`](NOTE.pdf).
+This guide is for human readers auditing the formalization on GitHub without installing Lean. The accompanying mathematical exposition is in [`RESEARCH_NOTE.pdf`](RESEARCH_NOTE.pdf).
 
+- **Permanent archive (Zenodo Concept DOI):** [https://doi.org/10.5281/zenodo.24963015](https://doi.org/10.5281/zenodo.24963015)
 - **Source problem:** [arXiv:2612.05835](https://arxiv.org/abs/2612.05835)
 - **Pinned toolchain:** `leanprover/lean4:v4.35.0`, Mathlib `56a005855ea1`
 
@@ -19,7 +20,7 @@ A single standalone specification file, [`Challenge.lean`](Challenge.lean), fixe
 
 - **Target theorem(s):** `Ye2612.main_target`
 - **Exported answer/definition(s):** `Ye2612.answer`
-- **Permitted axioms:** `propext, Classical.choice, Quot.sound`
+- **Permitted axioms:** `propext, Quot.sound, Classical.choice`
 
 ### Verbatim `Challenge.lean`
 
@@ -218,28 +219,54 @@ end
 
 ## 2. Dictionary to the paper and mechanization boundary
 
-- **Formalized scope:** Complete, sorry-free Lean 4 formalization verified with Comparator using standard axioms (propext, Classical.choice, Quot.sound).
-- **Statement divergences from source paper:** None.
+| Lean | Paper |
+|---|---|
+| `Ye2612.P₁` | Partial-match seed matrix P_1 = ((1, 0, 1), (0, 1, 1)) over Z |
+| `Ye2612.partialMatchKron` | Kronecker power P_1^{⊗n} in {0, 1}^{{0,1}^n x {0,1,*}^n} |
+| `Ye2612.ExactZCircuit` | Depth-2 EXACT_Z linear circuit C = (L, R) over Z satisfying L R = P_1^{⊗n} |
+| `Ye2612.ExactZCircuit.maxDeg` | Maximum circuit degree D(C) = max{deg_L(C), deg_R(C)} |
+| `Ye2612.minExactZDeg` | D_{EXACT_Z}(P_1^{⊗n}), minimum maximum degree over all EXACT_Z circuits |
+| `Ye2612.deltaExactZ` | Asymptotic degree constant δ_{EXACT_Z}(P_1) = inf_{n >= 1} D_{EXACT_Z}(P_1^{⊗n})^{1/n} |
+| `Ye2612.gammaDeltaExactZ` | Asymptotic degree exponent Γ_δ(P_1; EXACT_Z) = log_2 δ_{EXACT_Z}(P_1) |
+| `Ye2612.fvPsi` | Fredman–Volper auxiliary function ψ(t) = (1 + t) log_2(1 + t) - t log_2 t |
+| `Ye2612.gammaFV` | Fredman–Volper covering exponent γ_FV = 0.293815373... (unique positive root of ψ(t) = 1) |
+| `Ye2612.Question1228` | Ye arXiv:2612.05835v1 Question 12.28: Γ_δ(P_1; EXACT_Z) < γ_FV |
+| `Ye2612.PM1Circuit` | Depth-2 PM1 linear circuit with all entries of L and R in {-1, 0, +1} |
+| `Ye2612.ColoredPM1Circuit.tauVolume` | Colored τ-volume Υ_{C, χ}(τ) = sum_{ζ in Z_use} deg_L(C_ζ)^τ deg_R(C_ζ)^{1 - τ} |
+| `Ye2612.exists_fv_colored_circuit` | Lemma 2: Fredman–Volper 1-color PAR circuit C_FV(N, K, r) and τ-volume bound |
+| `Ye2612.exists_mirror_triangle_circuit` | Proposition 3: Mirror-triangle (A + 1)-color PM1 circuit C_tri with exponent H(s, τ) |
+| `Ye2612.uniform_mixed_slice_rebalancing` | Lemma 4: Uniform mixed-slice rebalancing via finite-sum Gaussian potential Φ(λ) |
+| `Ye2612.exists_block_balanced_circuit` | Lemma 5: Random-permutation block balancing lifting (P_{k,S})^{⊗(d-w)} ⊗ (P_{k,S+1})^{⊗w} to P_{kd, K} |
+| `Ye2612.cert_triExp_lt_gamma0` | Lemma 6(5): Rational certificate H(s, τ) < γ_0 on [s_-, s_+] x [t_2, t_3] |
+| `Ye2612.exists_pm1_circuits_below_r0` | Theorem 1 core bound: PM1 circuits for P_1^{⊗(kd)} of degree <= (N+1) max{(N+1)^2, C_0 N} 2^{(47/160)N} |
+| `Ye2612.theorem1_exponent_le` | Theorem 1: Γ_δ(P_1; EXACT_Z) <= 47/160 |
+| `Ye2612.main_target` | Affirmative resolution of Question 12.28 (answer = true, Γ_δ(P_1; EXACT_Z) < γ_FV) |
+
+- **Formalized scope:** Proves Ye2612.main_target with answer := true, establishing Ye2612.Question1228 (gammaDeltaExactZ < gammaFV) via Ye2612.theorem1_exponent_le (gammaDeltaExactZ <= 47/160) and Ye2612.exists_pm1_circuits_below_r0 (explicit PM1 circuits for P_1^{⊗(2,000,000 d)} of degree O(N^3 2^{(47/160)N})). Independently verified using only standard Lean axioms (propext, Quot.sound, Classical.choice).
+- **Mechanization boundary:** The entire proof of Theorem 1—including entropy and probabilistic-covering preliminaries, the Fredman–Volper and mirror-triangle colored PM1 circuits, uniform mixed-slice rebalancing, random-permutation block balancing, all ten exact rational-certificate inequalities, and the asymptotic exponent bound Γ_δ(P_1; EXACT_Z) <= 47/160 < γ_FV—is fully mechanized in Lean using only standard axioms. Only the refinement that left-factor entries lie in {0, 1} rather than {-1, 0, +1} is stated in prose without a separate Lean predicate.
+- **Statement divergences from source paper:** None on the theorem statement, proof structure, parameters, or certificate: the Lean development matches the Research Note 1-to-1 (k = 2,000,000, a = 3/400, b = 5/8, r_0 = 47/160, γ_0 = 29369/100000, γ_lo = 1469/5000, and all ten rational-certificate inequalities). Minor representational detail: PM1Subcircuit in BaseCircuits.lean tracks the symmetric entry bound |L|, |R| <= 1 rather than separately formalizing the {0, 1} left-entry refinement noted in prose (which holds by inspection of E_look, T_+, and T_-).
 
 ## 3. Proof architecture and module map
 
-Total Lean source: **8 modules** (**7,173 lines**).
+Defs.lean defines the partial-match seed P_1, its Kronecker powers, EXACT_Z depth-2 circuits, the asymptotic exponent Γ_δ(P_1; EXACT_Z), γ_FV, and Question1228. Preliminaries.lean establishes binomial-entropy bounds, Stein–Lovasz probabilistic covering, calculus of ψ, λ_s, and h(u, v), and weighted discrete Holder's inequality. BaseCircuits.lean constructs PM1 circuits, colored τ-volume, the Fredman–Volper circuit (Lemma 2), and the mirror-triangle circuit with deterministic rarer-symbol routing (Proposition 3); Rebalancing.lean proves uniform mixed-slice rebalancing via a finite-sum Gaussian potential (Lemma 4) and random-permutation block balancing (Lemma 5). RationalCert.lean proves all ten strict rational-logarithm inequalities in exact integer arithmetic (Lemma 6), and Solution.lean assembles the slices at k = 2,000,000 along N = kd to prove Γ_δ(P_1; EXACT_Z) <= 47/160 < γ_FV and main_target.
+
+Total Lean source: **7 modules** (**6,054 lines**).
 
 | module | lines | key declarations / role |
 |---|---:|---|
+| [`BaseCircuits.lean`](BaseCircuits.lean) | 2131 | Base `PM1` Circuits on Query Slices — `PM1Subcircuit` (L34), `PM1Subcircuit.degL` (L42), `PM1Subcircuit.degR` (L47), `PM1Subcircuit.maxDegL` (L52), `PM1Subcircuit.maxDegR` (L57), `PM1Subcircuit.maxDeg` (L62), +33 more |
 | [`Challenge.lean`](Challenge.lean) | 190 | `BinStr` (L14), `Query` (L18), `qZero` (L21), `qOne` (L24), `qStar` (L27), `P` (L31), +25 more |
 | [`Defs.lean`](Defs.lean) | 124 | `BinStr` (L14), `Query` (L18), `qZero` (L21), `qOne` (L24), `qStar` (L27), `P` (L31), +17 more |
-| [`HelperCert.lean`](HelperCert.lean) | 953 | Degree-9 `atanh` Rational Bounds for `Real.log` and `Real.logb 2` — `atanhPoly` (L11), `cert_a` (L440), `cert_b` (L441), `cert_c` (L442), `cert_p1` (L443), `cert_p2` (L444), +24 more |
-| [`HelperCircuits.lean`](HelperCircuits.lean) | 1467 | General Finite-Gate Integer Circuits & Colored Families — `GenCircuit` (L11), `GenCircuit.eval` (L19), `GenCircuit.Computes` (L22), `GenCircuit.degL` (L25), `GenCircuit.degR` (L28), `GenCircuit.toExactZCircuit` (L31), +38 more |
-| [`HelperGrouping.lean`](HelperGrouping.lean) | 743 | Stack Replay & Generalized Block Grouping (Lemma 4) — `stack_block_grouping` (L388), `slice_padding_restrict` (L652) |
-| [`HelperPrelim.lean`](HelperPrelim.lean) | 723 | Fact 1: Binomial & Gibbs Bounds — `binEnt` (L23), `hc` (L27), `fvLambda` (L31), `fvLambda_eq` (L34), `hc_eq_mul_binEnt` (L42), `choose_mul_pow_le_one` (L59), +16 more |
-| [`HelperTwoCover.lean`](HelperTwoCover.lean) | 1795 | Part A: Inclusion–Exclusion on `Bbar` — `tcA0` (L13), `tcA1` (L16), `tcZeros` (L19), `tcA0_disjoint_tcA1` (L22), `tcA0_union_tcA1_eq` (L34), `ie_outside_B` (L113), +4 more |
-| [`Solution.lean`](Solution.lean) | 1178 | Auxiliary Real & Integer Helpers for Global Assembly — `answer` (L1169), `main_target` (L1171) |
+| [`Preliminaries.lean`](Preliminaries.lean) | 786 | Preliminaries: Entropy, Binomial Bounds, Probabilistic Covering, and Calculus — `h2` (L35), `binEnt` (L39), `lamS` (L42), `log2_pos` (L44), `h2_zero_right` (L46), `h2_self` (L49), +25 more |
+| [`RationalCert.lean`](RationalCert.lean) | 810 | Rational Certificate (Lemma 4) — `certA` (L31), `certB` (L32), `certC` (L33), `certSMinus` (L34), `certSPlus` (L35), `certT2` (L36), +12 more |
+| [`Rebalancing.lean`](Rebalancing.lean) | 1431 | Mixed-Slice Rebalancing and Random-Permutation Block Balancing — `kronFamily` (L36), `uniform_mixed_slice_rebalancing` (L632), `balSched` (L819), `balSched_sum` (L822), `balSched_le` (L854), `exists_block_balanced_circuit` (L1129) |
+| [`Solution.lean`](Solution.lean) | 582 | Exact `{-1, 0, +1}` Linear Circuits for Partial Match Below the Fredman–Volper Exponent — `kBlock` (L185), `exists_pm1_circuits_below_r0` (L193), `theorem1_exponent_le` (L458), `theorem1_question1228` (L565), `answer` (L572), `main_target` (L576) |
 
 ## 4. Verification checks and anti-cheating scan
 
-- **Static forbidden-token scan:** `files=8 violations=0` (strips Lean comments and string literals, then rejects `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `extern`, `unsafe`, `opaque`, `partial def`, `csimp`, `skipKernelTC`, `Lean.Elab`, `Lean.Meta`, `IO.`, and `unsafeCast`; `Challenge.lean` target stubs exempt from `sorry` only).
+- **Static forbidden-token scan:** `files=7 violations=0` (strips Lean comments and string literals, then rejects `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `extern`, `unsafe`, `opaque`, `partial def`, `csimp`, `skipKernelTC`, `Lean.Elab`, `Lean.Meta`, `IO.`, and `unsafeCast`; `Challenge.lean` target stubs exempt from `sorry` only).
 - **Kernel & Comparator replay:** Verified with `lake build`, `leanchecker`, and `lake comparator --paranoid` against `comparator.json`.
+- **CI mechanical preflight:** [`.github/workflows/palomar-preflight.yml`](.github/workflows/palomar-preflight.yml) runs Palomar's independent verification workflow on pushes to `main`.
 - **Companion numerical/finite sanity check:** [`scripts/verify_alt.py`](scripts/verify_alt.py) (requires `pip install python-flint`) (accompanies the paper proof for finite/numerical cross-checks; not a formal proof).
 - **Pinned Lake packages (`lake-manifest.json`):** `mathlib` (`56a005855e`), `plausible` (`dfa4f38190`), `LeanSearchClient` (`d6b4c7be5b`), `importGraph` (`a41f0e9a4d`), `proofwidgets` (`df72b022e5`), `aesop` (`4a174c490d`), `Qq` (`dce0ad79c4`), `batteries` (`66e469188f`), `Cli` (`c24fe6078c`)
 
