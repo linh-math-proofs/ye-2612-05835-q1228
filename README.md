@@ -1,5 +1,7 @@
 # Exact {-1, 0, +1} Linear Circuits for Partial Match Below the Fredman–Volper Exponent
 
+[![Palomar Mechanical Preflight](https://github.com/linh-math-proofs/ye-2612-05835-q1228/actions/workflows/palomar-preflight.yml/badge.svg)](https://github.com/linh-math-proofs/ye-2612-05835-q1228/actions/workflows/palomar-preflight.yml)
+
 **Author:** Linh V. H. Le (ORCID: [0009-0009-4743-5806](https://orcid.org/0009-0009-4743-5806))  
 **Zenodo Archive (Concept DOI):** [https://doi.org/10.5281/zenodo.24963015](https://doi.org/10.5281/zenodo.24963015)  
 **Source Problem:** [arXiv:2612.05835](https://arxiv.org/abs/2612.05835)  
