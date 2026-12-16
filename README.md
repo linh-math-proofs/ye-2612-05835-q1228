@@ -3,15 +3,21 @@
 [![Palomar Mechanical Preflight](https://github.com/linh-math-proofs/ye-2612-05835-q1228/actions/workflows/palomar-preflight.yml/badge.svg)](https://github.com/linh-math-proofs/ye-2612-05835-q1228/actions/workflows/palomar-preflight.yml)
 
 **Author:** Linh V. H. Le (ORCID: [0009-0009-4743-5806](https://orcid.org/0009-0009-4743-5806))  
-**Zenodo Archive (Concept DOI):** [https://doi.org/10.5281/zenodo.24963015](https://doi.org/10.5281/zenodo.24963015)  
+**Zenodo Archive (Concept DOI):** [https://doi.org/10.5281/zenodo.24963014](https://doi.org/10.5281/zenodo.24963014)  
 **Source Problem:** [arXiv:2612.05835](https://arxiv.org/abs/2612.05835)  
 **Read:** [Overview](OVERVIEW.pdf) · [Research Note](RESEARCH_NOTE.pdf) · [Review Guide](REVIEW_GUIDE.md)
+
+## Quick Idea (Overview)
+
+[![Research Overview](OVERVIEW.png)](OVERVIEW.pdf)
+
+**Download:** [Overview PDF](https://github.com/linh-math-proofs/ye-2612-05835-q1228/raw/main/OVERVIEW.pdf) · [Research Note PDF](https://github.com/linh-math-proofs/ye-2612-05835-q1228/raw/main/RESEARCH_NOTE.pdf) · [Preview PDFs on Zenodo](https://doi.org/10.5281/zenodo.24963014)
 
 We construct depth-2 linear circuits with entries in {-1, 0, +1} (and {0, 1} on the left) computing the N-th Kronecker power P_1^{⊗N} of the partial-match matrix P_1 = ((1, 0, 1), (0, 1, 1)) with maximum input and output degree O(N^3 2^{(47/160)N}) along N = 2,000,000 d. Hence Γ_δ(P_1; EXACT_Z) <= Γ_δ(P_1; PM1) <= 47/160 = 0.29375 < 1469/5000 = 0.2938 < γ_FV, where γ_FV = 0.293815373... is the Fredman–Volper covering exponent. This answers both parts of Question 12.28 of Lixi Ye (arXiv:2612.05835v1) affirmatively: exact integer circuits beat γ_FV across all query densities via query ownership and a mirror-triangle tensor gadget, without outer orbit superposition.
 
 - **Axioms.** Every verified theorem depends only on Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). There is no `sorry`, no `native_decide`, and no custom axiom in any proof module (`Defs.lean`, `Solution.lean`, and helper modules); `Challenge.lean` holds `sorry` stubs by design as the challenge specification.
 - **Versions.** Lean `v4.35.0` (`leanprover/lean4:v4.35.0`) and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`.
-- **Size.** 12 Lean modules (11,735 lines total), including the 190-line standalone specification [`Challenge.lean`](Challenge.lean).
+- **Size.** 7 Lean modules (6,054 lines total), including the 190-line standalone specification [`Challenge.lean`](Challenge.lean).
 
 ## What is proved
 
@@ -58,7 +64,7 @@ See [`REVIEW_GUIDE.md`](REVIEW_GUIDE.md) for the verbatim specification, module 
 | check | result |
 |---|---|
 | Lean kernel & Comparator | PASS — verified with `lake build`, `leanchecker`, and `lake comparator --paranoid` (`0` `sorry` in proof modules; axioms: `propext`, `Quot.sound`, `Classical.choice`). |
-| Static anti-cheating scan | PASS (`files=12 violations=0`) — comment-stripped scan for `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `extern`, `unsafe`, `opaque`, `partial def`, and metaprogramming (`Challenge.lean` target stubs exempt from `sorry` only). |
+| Static anti-cheating scan | PASS (`files=7 violations=0`) — comment-stripped scan for `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `extern`, `unsafe`, `opaque`, `partial def`, and metaprogramming (`Challenge.lean` target stubs exempt from `sorry` only). |
 | Frozen specification digests | `Challenge.lean` `f041d6b3d534f509…`, `Defs.lean` `332a424a8297ade5…` (full SHA-256 in [`REVIEW_GUIDE.md`](REVIEW_GUIDE.md)). |
 | GitHub Actions preflight | [`.github/workflows/palomar-preflight.yml`](.github/workflows/palomar-preflight.yml) runs Palomar Mechanical Preflight on `main`. |
 | Companion computational sanity check | PASS — [`scripts/verify_alt.py`](scripts/verify_alt.py) (finite/numerical checks accompanying the paper proof, not a formal proof; requires `pip install python-flint`). |
@@ -90,7 +96,7 @@ python3 scripts/verify_alt.py
 | [`Challenge.lean`](Challenge.lean) | **Trusted specification** (standalone problem definitions, sanity anchors, and target theorem) |
 | [`Defs.lean`](Defs.lean) | Shared definitions imported by proof modules (matching the definitions in `Challenge.lean`) |
 | [`Solution.lean`](Solution.lean) | Top-level Lean 4 proof assembly |
-| [`BaseCircuits.lean`](BaseCircuits.lean), [`HelperCert.lean`](HelperCert.lean), [`HelperCircuits.lean`](HelperCircuits.lean), [`HelperGrouping.lean`](HelperGrouping.lean), [`HelperPrelim.lean`](HelperPrelim.lean), [`HelperTwoCover.lean`](HelperTwoCover.lean), +3 more | Supporting Lean 4 proof modules |
+| [`BaseCircuits.lean`](BaseCircuits.lean), [`Preliminaries.lean`](Preliminaries.lean), [`RationalCert.lean`](RationalCert.lean), [`Rebalancing.lean`](Rebalancing.lean) | Supporting Lean 4 proof modules |
 | [`comparator.json`](comparator.json) | Comparator target declarations and permitted axiom list |
 | [`formalization.yaml`](formalization.yaml) | Machine-readable formalization metadata (Palomar / Mathlib initiative schema v0.4) |
 | `lean-toolchain`, `lakefile.toml`, `lake-manifest.json` | Pinned Lean toolchain and Mathlib dependency versions |
@@ -124,7 +130,7 @@ Citation metadata is also provided in [`CITATION.cff`](CITATION.cff):
   author       = {Linh V. H. Le},
   title        = {Exact -1, 0, +1 Linear Circuits for Partial Match Below the Fredman–Volper Exponent},
   year         = {2026},
-  doi          = {10.5281/zenodo.24963015},
-  url          = {https://doi.org/10.5281/zenodo.24963015}
+  doi          = {10.5281/zenodo.24963014},
+  url          = {https://doi.org/10.5281/zenodo.24963014}
 }
 ```
