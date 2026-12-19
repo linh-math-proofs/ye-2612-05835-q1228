@@ -2,7 +2,8 @@
 
 This guide is for human readers auditing the formalization on GitHub without installing Lean. The accompanying mathematical exposition is in [`RESEARCH_NOTE.pdf`](RESEARCH_NOTE.pdf).
 
-- **Permanent archive (Zenodo Concept DOI):** [https://doi.org/10.5281/zenodo.24963015](https://doi.org/10.5281/zenodo.24963015)
+- **Palomar Registry (Lean-verified):** [PALOMAR-2026-12-19-000235](https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000235&version=1)
+- **Permanent archive (Zenodo Concept DOI):** [https://doi.org/10.5281/zenodo.24963014](https://doi.org/10.5281/zenodo.24963014)
 - **Source problem:** [arXiv:2612.05835](https://arxiv.org/abs/2612.05835)
 - **Pinned toolchain:** `leanprover/lean4:v4.35.0`, Mathlib `56a005855ea1`
 
@@ -250,18 +251,13 @@ end
 
 Defs.lean defines the partial-match seed P_1, its Kronecker powers, EXACT_Z depth-2 circuits, the asymptotic exponent Γ_δ(P_1; EXACT_Z), γ_FV, and Question1228. Preliminaries.lean establishes binomial-entropy bounds, Stein–Lovasz probabilistic covering, calculus of ψ, λ_s, and h(u, v), and weighted discrete Holder's inequality. BaseCircuits.lean constructs PM1 circuits, colored τ-volume, the Fredman–Volper circuit (Lemma 2), and the mirror-triangle circuit with deterministic rarer-symbol routing (Proposition 3); Rebalancing.lean proves uniform mixed-slice rebalancing via a finite-sum Gaussian potential (Lemma 4) and random-permutation block balancing (Lemma 5). RationalCert.lean proves all ten strict rational-logarithm inequalities in exact integer arithmetic (Lemma 6), and Solution.lean assembles the slices at k = 2,000,000 along N = kd to prove Γ_δ(P_1; EXACT_Z) <= 47/160 < γ_FV and main_target.
 
-Total Lean source: **12 modules** (**11,735 lines**).
+Total Lean source: **7 modules** (**6,054 lines**).
 
 | module | lines | key declarations / role |
 |---|---:|---|
 | [`BaseCircuits.lean`](BaseCircuits.lean) | 2131 | Base `PM1` Circuits on Query Slices — `PM1Subcircuit` (L34), `PM1Subcircuit.degL` (L42), `PM1Subcircuit.degR` (L47), `PM1Subcircuit.maxDegL` (L52), `PM1Subcircuit.maxDegR` (L57), `PM1Subcircuit.maxDeg` (L62), +33 more |
 | [`Challenge.lean`](Challenge.lean) | 190 | `BinStr` (L14), `Query` (L18), `qZero` (L21), `qOne` (L24), `qStar` (L27), `P` (L31), +25 more |
 | [`Defs.lean`](Defs.lean) | 124 | `BinStr` (L14), `Query` (L18), `qZero` (L21), `qOne` (L24), `qStar` (L27), `P` (L31), +17 more |
-| [`HelperCert.lean`](HelperCert.lean) | 953 | Degree-9 `atanh` Rational Bounds for `Real.log` and `Real.logb 2` — `atanhPoly` (L11), `cert_a` (L440), `cert_b` (L441), `cert_c` (L442), `cert_p1` (L443), `cert_p2` (L444), +24 more |
-| [`HelperCircuits.lean`](HelperCircuits.lean) | 1467 | General Finite-Gate Integer Circuits & Colored Families — `GenCircuit` (L11), `GenCircuit.eval` (L19), `GenCircuit.Computes` (L22), `GenCircuit.degL` (L25), `GenCircuit.degR` (L28), `GenCircuit.toExactZCircuit` (L31), +38 more |
-| [`HelperGrouping.lean`](HelperGrouping.lean) | 743 | Stack Replay & Generalized Block Grouping (Lemma 4) — `stack_block_grouping` (L388), `slice_padding_restrict` (L652) |
-| [`HelperPrelim.lean`](HelperPrelim.lean) | 723 | Fact 1: Binomial & Gibbs Bounds — `binEnt` (L23), `hc` (L27), `fvLambda` (L31), `fvLambda_eq` (L34), `hc_eq_mul_binEnt` (L42), `choose_mul_pow_le_one` (L59), +16 more |
-| [`HelperTwoCover.lean`](HelperTwoCover.lean) | 1795 | Part A: Inclusion–Exclusion on `Bbar` — `tcA0` (L13), `tcA1` (L16), `tcZeros` (L19), `tcA0_disjoint_tcA1` (L22), `tcA0_union_tcA1_eq` (L34), `ie_outside_B` (L113), +4 more |
 | [`Preliminaries.lean`](Preliminaries.lean) | 786 | Preliminaries: Entropy, Binomial Bounds, Probabilistic Covering, and Calculus — `h2` (L35), `binEnt` (L39), `lamS` (L42), `log2_pos` (L44), `h2_zero_right` (L46), `h2_self` (L49), +25 more |
 | [`RationalCert.lean`](RationalCert.lean) | 810 | Rational Certificate (Lemma 4) — `certA` (L31), `certB` (L32), `certC` (L33), `certSMinus` (L34), `certSPlus` (L35), `certT2` (L36), +12 more |
 | [`Rebalancing.lean`](Rebalancing.lean) | 1431 | Mixed-Slice Rebalancing and Random-Permutation Block Balancing — `kronFamily` (L36), `uniform_mixed_slice_rebalancing` (L632), `balSched` (L819), `balSched_sum` (L822), `balSched_le` (L854), `exists_block_balanced_circuit` (L1129) |
@@ -269,8 +265,9 @@ Total Lean source: **12 modules** (**11,735 lines**).
 
 ## 4. Verification checks and anti-cheating scan
 
-- **Static forbidden-token scan:** `files=12 violations=0` (strips Lean comments and string literals, then rejects `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `extern`, `unsafe`, `opaque`, `partial def`, `csimp`, `skipKernelTC`, `Lean.Elab`, `Lean.Meta`, `IO.`, and `unsafeCast`; `Challenge.lean` target stubs exempt from `sorry` only).
+- **Static forbidden-token scan:** `files=7 violations=0` (strips Lean comments and string literals, then rejects `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `extern`, `unsafe`, `opaque`, `partial def`, `csimp`, `skipKernelTC`, `Lean.Elab`, `Lean.Meta`, `IO.`, and `unsafeCast`; `Challenge.lean` target stubs exempt from `sorry` only).
 - **Kernel & Comparator replay:** Verified with `lake build`, `leanchecker`, and `lake comparator --paranoid` against `comparator.json`.
+- **Palomar Registry:** Independently verified and registered as [`PALOMAR-2026-12-19-000235`](https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000235&version=1).
 - **CI mechanical preflight:** [`.github/workflows/palomar-preflight.yml`](.github/workflows/palomar-preflight.yml) runs Palomar's independent verification workflow on pushes to `main`.
 - **Companion numerical/finite sanity check:** [`scripts/verify_alt.py`](scripts/verify_alt.py) (requires `pip install python-flint`) (accompanies the paper proof for finite/numerical cross-checks; not a formal proof).
 - **Pinned Lake packages (`lake-manifest.json`):** `mathlib` (`56a005855e`), `plausible` (`dfa4f38190`), `LeanSearchClient` (`d6b4c7be5b`), `importGraph` (`a41f0e9a4d`), `proofwidgets` (`df72b022e5`), `aesop` (`4a174c490d`), `Qq` (`dce0ad79c4`), `batteries` (`66e469188f`), `Cli` (`c24fe6078c`)

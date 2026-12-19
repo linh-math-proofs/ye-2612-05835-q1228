@@ -1,0 +1,98 @@
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{microtype}
+\usepackage[hidelinks,
+  pdftitle={Overview: Exact {-1, 0, +1} Linear Circuits for Partial Match Below the Fredman--Volper Exponent},
+  pdfauthor={Linh V. H. Le}
+]{hyperref}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+
+\newcommand{\EXACT}{\mathsf{EXACT}_{\mathbb{Z}}}
+\newcommand{\PMone}{\mathsf{PM1}}
+\newcommand{\PAR}{\mathsf{PAR}}
+\newcommand{\OR}{\mathsf{OR}}
+\newcommand{\SUP}{\mathsf{SUP}_{\mathbb{Z}}}
+
+\begin{document}
+
+\begin{center}
+{\large\bfseries Exact $\{-1, 0, +1\}$ Linear Circuits for Partial Match Below the Fredman--Volper Exponent}\\[3pt]
+{\normalsize Overview of the Research Note \quad$\cdot$\quad Linh V. H. Le}
+\end{center}
+
+\vspace{2pt}
+\hrule
+\vspace{6pt}
+
+\textbf{Result.}
+We resolve Question~12.28 of Lixi Ye (\texttt{arXiv:2612.05835v1}, Section~12.7) in the affirmative: for the partial-match seed $P_1 = \bigl(\begin{smallmatrix} 1 & 0 & 1 \\ 0 & 1 & 1 \end{smallmatrix}\bigr)$ and the Fredman--Volper exponent $\gamma_{\mathrm{FV}} = 0.293815373\ldots$ (the positive solution of $(1+t)\log_2(1+t) - t\log_2 t = 1$),
+\[
+\boxed{\;
+\Gamma_\delta(P_1; \EXACT)
+\;\le\;
+\Gamma_\delta(P_1; \PMone)
+\;\le\;
+\frac{47}{160} = 0.29375
+\;<\;
+\frac{1469}{5000} = 0.2938
+\;<\;
+\gamma_{\mathrm{FV}}.
+\;}
+\]
+Exact depth-$2$ factorizations $P_1^{\otimes N} = LR$ with $L$ taking values in $\{0, 1\}$ and $R$ in $\{-1, 0, +1\}$ achieve maximum degree $O(N^3 2^{(47/160)N})$ along $N = 2{,}000{,}000\,d$. In particular, query ownership suffices at the hardest density; outer orbit superposition is unnecessary.
+
+\textbf{Where prior constructions stopped.}
+For monotone $\OR$ and $\{0, 1\}$ partition ($\PAR$) circuits, Fredman and Volper's superset cover (1982) is tight at $\gamma_{\mathrm{FV}}$, attained at specified-symbol density $s_{\mathrm{FV}} = \frac{1-\gamma_{\mathrm{FV}}}{2} \approx 0.3531$, lookup fraction $b_{\mathrm{FV}} = \frac{1+\gamma_{\mathrm{FV}}}{2} \approx 0.6469$, and tilt $\tau_{\mathrm{FV}} \approx 0.4676$. Earlier exact integer improvements held only on the half-stars slice $s = \frac{1}{2}$ near full lookup $b = 1$ via merged signed monomials with unbounded binomial weights (Li--Ye, 2026), while global improvements below $\gamma_{\mathrm{FV}}$ relied on summing random orbit copies inside the non-exact support model $\SUP$ (Ye, 2026).
+
+\textbf{New mechanism: zero-root mirror-triangle perturbation at the saddle.}
+Because Fredman--Volper already leaves fraction $1 - b_{\mathrm{FV}} \approx 0.3531$ of coordinates outside the lookup set $B$, we perturb directly around $(b_{\mathrm{FV}}, 0)$ instead of around $b = 1$. Inside the danger band $s \in [0.345, 0.362]$ at block size $k = 2 \times 10^6$, each query owns a pair $(B, \varphi)$ of lookup fraction $b = \frac{5}{8}$ and flip mask $\varphi$ placing exactly $A = \frac{3}{400}k$ zeros and $A$ ones on $\overline{B} = [k] \setminus B$. On $\overline{B}$ we tensor two $0 \leftrightarrow 1$ mirror copies $T_+$, $T_-$ of the signed $2 \times 3$ triangle. Every input string $x$ deterministically activates whichever mirror sees at most $|\overline{B}|/2$ active symbols on $\overline{B}$, capping left degree in color $j \in [A, 2A]$ by $M\binom{3k/16}{j}$ without orbit repair, root covers, or entries outside $\{-1, 0, +1\}$.
+
+\begin{center}
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, align=center, font=\small, inner sep=4.5pt},
+  arr/.style={-{Stealth[length=5pt]}, thick}
+]
+  % Top row: coordinate split
+  \node[box, fill=blue!6, text width=5.6cm] (B)
+    {\textbf{Lookup block $B$} ($b = \frac{5}{8}$)\\[1pt]
+     $E_{\mathrm{look}} = (I_2, P_1)$};
+  \node[box, fill=orange!10, right=3mm of B, text width=7.92cm] (Bbar)
+    {\textbf{Mirror block $\overline{B}$} ($c = \frac{3}{8}$, $A$ zeros \& $A$ ones)\\[1pt]
+     $x$ routes to $T_+$ or $T_-$ (rarer bit $\le \frac{3}{16}k$)};
+
+  % Middle row: 3-circuit tilt cover
+  \node[box, fill=gray!8, below=6mm of B.south west, anchor=north west, text width=3.9cm] (fv1)
+    {$C_{\mathrm{FV}}(r_1 = 0.28)$\\[1pt] $\tau \in [0, 0.456]$};
+  \node[box, fill=orange!14, right=3mm of fv1, text width=5.0cm] (tri)
+    {Mirror-triangle $C_{\mathrm{tri}}$\\[1pt] $\tau \in [0.456, 0.478]$ (H\"older $\frac{1}{12}, 8$)};
+  \node[box, fill=gray!8, right=3mm of tri, text width=4.0cm] (fv2)
+    {$C_{\mathrm{FV}}(r_2 = 0.305)$\\[1pt] $\tau \in [0.478, 1]$};
+
+  % Bottom row: assembly
+  \node[box, fill=green!7, below=6mm of fv1.south west, anchor=north west, text width=14.12cm] (asm)
+    {\textbf{Assembly ($\gamma_0 = 0.29369 < \frac{47}{160}$):}\;
+     Gaussian-potential mixed-slice rebalancing (Lemma~4)\\[1pt]
+     $\to$ random-permutation block balancing (Lemma~5)
+     $\to$ concatenate with $C_{\mathrm{FV}}(\frac{47}{160})$ outside $[0.345, 0.362]$};
+
+  \draw[arr] (B.south) -- ([xshift=-1.2cm]tri.north);
+  \draw[arr] (Bbar.south) -- ([xshift=1.2cm]tri.north);
+  \draw[arr] (fv1.south) -- (fv1.south |- asm.north);
+  \draw[arr] (tri.south) -- (tri.south |- asm.north);
+  \draw[arr] (fv2.south) -- (fv2.south |- asm.north);
+\end{tikzpicture}
+\end{center}
+
+\textbf{Certificate and verification boundary.}
+Weighted discrete H\"older's inequality with $(1/12, 8)$ reduces the colored $\tau$-volume of $C_{\mathrm{tri}}$ to an exponent $H(s, \tau)$ convex in $s$ and affine in $\tau$, leaving just ten strict rational-logarithm inequalities across the endpoints and four rectangle corners (Lemma~6). Outside the danger band, $C_{\mathrm{FV}}(\frac{47}{160})$ suffices directly. The entire proof---including the ten exact integer prime-power inequalities, mixed-slice rebalancing, block balancing, and the asymptotic bound $\Gamma_\delta(P_1; \EXACT) \le \frac{47}{160} < \gamma_{\mathrm{FV}}$---is formally verified in Lean using only standard axioms (archived at \url{https://doi.org/10.5281/zenodo.24963015}). Palomar Registry: \href{https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000235&version=1}{\texttt{PALOMAR-2026-12-19-000235}}.
+
+\end{document}

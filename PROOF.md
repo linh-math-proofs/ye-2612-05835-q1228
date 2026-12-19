@@ -3,7 +3,8 @@
 - **Author:** Linh V. H. Le (`Unaffiliated, USA`, ORCID `0009-0009-4743-5806`)
 - **Repository:** <https://github.com/linh-math-proofs/ye-2612-05835-q1228>
 - **Source problem:** arXiv:2612.05835
-- **Zenodo DOI:** <https://doi.org/10.5281/zenodo.24963015>
+- **Zenodo DOI:** <https://doi.org/10.5281/zenodo.24963014>
+- **Palomar Registry (Lean-verified):** [PALOMAR-2026-12-19-000235](https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000235&version=1)
 - **Canonical files:** [`RESEARCH_NOTE.pdf`](RESEARCH_NOTE.pdf) · [`RESEARCH_NOTE.tex`](RESEARCH_NOTE.tex) · [`CITATION.cff`](CITATION.cff)
 
 ---
@@ -231,7 +232,7 @@ Taking $N$-th roots, letting $d \to \infty$ (so $N = kd \to \infty$), and invoki
 
 ## Verification and Acknowledgments
 
-The language models Gemini 4 Carbon and Gemini 4 Neon did the heavy lifting on both the proof and the prose; the author claims no mastery of the subject. A computer-checked Lean proof of the main result is archived at <https://doi.org/10.5281/zenodo.24963015>.
+The language models Gemini 4 Carbon and Gemini 4 Neon did the heavy lifting on both the proof and the prose; the author claims no mastery of the subject. A computer-checked Lean proof of the main result is archived at <https://doi.org/10.5281/zenodo.24963015>. The formalization is independently verified and registered in the Palomar Registry (`PALOMAR-2026-12-19-000235`, <https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000235&version=1>).
 
 ## References
 
